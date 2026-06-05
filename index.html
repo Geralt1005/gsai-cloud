@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能产业链全景图 · 全球竞争格局</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* 通用基础色 */
+    --bg-deep: #030712;
+    --bg-card: rgba(10, 18, 35, 0.92);
+    --text-primary: #e8f0fe;
+    --text-secondary: rgba(175, 200, 240, 0.88);
+    --text-muted: rgba(120, 155, 210, 0.52);
+    --border-base: rgba(255,255,255,0.05);
+    --border-hover: rgba(255,255,255,0.12);
+    --accent-blue: #60a5fa;
+    --accent-gold: #fbbf24;
+
+    /* 板块一：算力底座 — 冰蓝霓虹 */
+    --s1: #38bdf8;
+    --s1-dim: rgba(56,189,248,0.1);
+    --s1-mid: rgba(56,189,248,0.2);
+    --s1-bright: rgba(56,189,248,0.45);
+    --s1-tag-bg: rgba(56,189,248,0.08);
+    --s1-tag-border: rgba(56,189,248,0.22);
+    --s1-tag-text: #7dd3fc;
+    --s1-header-bg: rgba(56,189,248,0.08);
+    --s1-card-bg: linear-gradient(135deg, rgba(5,20,50,0.85) 0%, rgba(10,40,80,0.5) 100%);
+
+    /* 板块二：智能核心 — 紫电霓虹 */
+    --s2: #a78bfa;
+    --s2-dim: rgba(167,139,250,0.1);
+    --s2-mid: rgba(167,139,250,0.2);
+    --s2-bright: rgba(167,139,250,0.45);
+    --s2-tag-bg: rgba(167,139,250,0.08);
+    --s2-tag-border: rgba(167,139,250,0.22);
+    --s2-tag-text: #c4b5fd;
+    --s2-header-bg: rgba(167,139,250,0.08);
+    --s2-card-bg: linear-gradient(135deg, rgba(20,12,55,0.85) 0%, rgba(40,25,80,0.5) 100%);
+
+    /* 板块三：应用生态 — 金橙霓虹 */
+    --s3: #fbbf24;
+    --s3-dim: rgba(251,191,36,0.1);
+    --s3-mid: rgba(251,191,36,0.2);
+    --s3-bright: rgba(251,191,36,0.4);
+    --s3-tag-bg: rgba(251,191,36,0.08);
+    --s3-tag-border: rgba(251,191,36,0.22);
+    --s3-tag-text: #fcd34d;
+    --s3-header-bg: rgba(251,191,36,0.08);
+    --s3-card-bg: linear-gradient(135deg, rgba(40,25,8,0.85) 0%, rgba(60,35,15,0.5) 100%);
+
+    /* 竞争格局 */
+    --us-bg: rgba(59,130,246,0.12);
+    --us-border: rgba(59,130,246,0.35);
+    --us-text: #93c5fd;
+    --cn-bg: rgba(239,68,68,0.12);
+    --cn-border: rgba(239,68,68,0.35);
+    --cn-text: #fca5a5;
+    --cn-lead-bg: rgba(239,68,68,0.18);
+    --cn-lead-border: rgba(239,68,68,0.5);
+    --cn-lead-text: #ff8080;
+
+    /* 卡片发光 */
+    --glow-s1: rgba(56,189,248,0.10);
+    --glow-s2: rgba(167,139,250,0.10);
+    --glow-s3: rgba(251,191,36,0.08);
+  }
+
+  body {
+    font-family: 'Inter', "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg-deep);
+    min-height: 100vh;
+    color: var(--text-primary);
+    padding: 0;
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+  }
+  /* 指挥中心背景网格 */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 70%);
+  }
+
+  /* ===== 粘性导航 ===== */
+  .sticky-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(6,14,26,0.82);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 0;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sticky-nav.visible { transform: translateY(0); }
+  .sticky-nav-inner {
+    max-width: 1400px; margin: 0 auto; padding: 0 40px;
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto;
+  }
+  .sticky-nav-inner::-webkit-scrollbar { height: 0; }
+  .nav-dot-group {
+    display: flex; align-items: center; gap: 2px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    transition: all 0.3s; cursor: pointer; flex-shrink: 0;
+    position: relative;
+  }
+  .nav-dot:hover { border-color: rgba(255,255,255,0.45); transform: scale(1.2); }
+  .nav-dot.active { border-color: var(--accent-blue); background: var(--accent-blue); box-shadow: 0 0 10px rgba(96,165,250,0.4); }
+  .nav-dot.s1.active { border-color: var(--s1); background: var(--s1); box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+  .nav-dot.s2.active { border-color: var(--s2); background: var(--s2); box-shadow: 0 0 10px rgba(167,139,250,0.4); }
+  .nav-dot.s3.active { border-color: var(--s3); background: var(--s3); box-shadow: 0 0 10px rgba(251,191,36,0.4); }
+  .nav-separator { width: 12px; height: 1px; background: rgba(255,255,255,0.1); flex-shrink: 0; margin: 0 8px; }
+  .nav-label {
+    font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px;
+    flex-shrink: 0; transition: color 0.3s;
+  }
+  .nav-label.active { color: var(--text-primary); font-weight: 600; }
+  .nav-section-tag {
+    font-size: 11px; padding: 2px 10px; border-radius: 100px;
+    letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .nav-section-tag.s1 { background: rgba(56,189,248,0.15); color: var(--s1-tag-text); }
+  .nav-section-tag.s2 { background: rgba(167,139,250,0.15); color: var(--s2-tag-text); }
+  .nav-section-tag.s3 { background: rgba(251,191,36,0.15); color: var(--s3-tag-text); }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    min-height: 560px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('hero_banner.jpg') center/cover no-repeat;
+    filter: brightness(0.4) saturate(1.3);
+    z-index: 0;
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 2;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 40%, rgba(56,189,248,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 30% 60%, rgba(167,139,250,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 70% 55%, rgba(251,191,36,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,14,26,0.2) 0%, rgba(6,14,26,0.65) 55%, var(--bg-deep) 100%);
+    z-index: 1;
+  }
+  .hero-content { position: relative; z-index: 3; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 100px; padding: 8px 22px;
+    font-size: 14px; color: #a3ccf5; margin-bottom: 28px; letter-spacing: 0.5px;
+  }
+  .hero-badge::before {
+    content: ''; width: 8px; height: 8px; background: #4ade80;
+    border-radius: 50%; box-shadow: 0 0 8px #4ade80; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 60px); font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #a3ccf5 30%, #c4bbfa 60%, #f0d090 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.5px;
+    animation: gradientShift 6s ease-in-out infinite;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero-sub { font-size: 20px; color: var(--text-secondary); font-weight: 400; margin-bottom: 40px; }
+  .hero-stats { display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-size: 42px; font-weight: 700;
+    background: linear-gradient(135deg, #5b9cf6, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block; line-height: 1.1;
+  }
+  .hero-stat .lbl { font-size: 13px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; display: block; }
+  .hero-arch {
+    display: flex; justify-content: center; align-items: flex-end; gap: 0;
+    margin-top: 40px; flex-wrap: wrap;
+  }
+  .arch-pill {
+    padding: 10px 22px; border-radius: 10px; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 7px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .arch-pill:hover { transform: translateY(-3px); }
+  .arch-pill.compute { background: var(--s1-dim); border: 1px solid var(--s1-tag-border); color: var(--s1-tag-text); box-shadow: 0 0 20px rgba(56,189,248,0.08); }
+  .arch-pill.compute:hover { box-shadow: 0 0 30px rgba(56,189,248,0.18); }
+  .arch-pill.intelligence { background: var(--s2-dim); border: 1px solid var(--s2-tag-border); color: var(--s2-tag-text); box-shadow: 0 0 20px rgba(167,139,250,0.08); }
+  .arch-pill.intelligence:hover { box-shadow: 0 0 30px rgba(167,139,250,0.18); }
+  .arch-pill.application { background: var(--s3-dim); border: 1px solid var(--s3-tag-border); color: var(--s3-tag-text); box-shadow: 0 0 20px rgba(251,191,36,0.06); }
+  .arch-pill.application:hover { box-shadow: 0 0 30px rgba(251,191,36,0.14); }
+  .arch-arrow {
+    display: flex; align-items: center; padding: 0 14px;
+    position: relative;
+  }
+  .arch-arrow-line {
+    width: 28px; height: 1.5px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.2), rgba(56,189,248,0.6), rgba(56,189,248,0.2));
+    position: relative;
+  }
+  .arch-arrow-line::after {
+    content: ''; position: absolute; right: -1px; top: -3px;
+    width: 0; height: 0;
+    border-left: 7px solid rgba(56,189,248,0.6);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+
+  /* ===== Section Dividers ===== */
+  .section-divider {
+    position: relative; padding: 0 40px; margin: 8px 0 28px;
+  }
+  .section-divider-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    padding: 26px 32px; border-radius: 16px; overflow: hidden;
+    position: relative;
+  }
+  .section-divider-inner .sd-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: brightness(0.4) saturate(1.2); z-index: 0;
+  }
+  .section-divider-inner .sd-overlay { position: absolute; inset: 0; z-index: 1; }
+  .section-divider.compute .sd-overlay { background: linear-gradient(135deg, rgba(5,25,55,0.92), rgba(15,45,85,0.7)); }
+  .section-divider.intelligence .sd-overlay { background: linear-gradient(135deg, rgba(20,12,55,0.92), rgba(45,30,85,0.7)); }
+  .section-divider.application .sd-overlay { background: linear-gradient(135deg, rgba(45,25,8,0.92), rgba(65,35,15,0.7)); }
+  .section-divider-inner .sd-content { position: relative; z-index: 2; display: flex; align-items: center; gap: 20px; width: 100%; }
+  .section-divider-inner { position: relative; overflow: hidden; }
+  .section-divider-inner::after {
+    content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px);
+    animation: scanlines 8s linear infinite;
+  }
+  @keyframes scanlines { 0% { transform: translateY(0); } 100% { transform: translateY(4px); } }
+  .sd-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .section-divider.compute .sd-icon { background: var(--s1-mid); border: 1px solid var(--s1-bright); box-shadow: 0 0 24px rgba(56,189,248,0.2); }
+  .section-divider.intelligence .sd-icon { background: var(--s2-mid); border: 1px solid var(--s2-bright); box-shadow: 0 0 24px rgba(167,139,250,0.2); }
+  .section-divider.application .sd-icon { background: var(--s3-mid); border: 1px solid var(--s3-bright); box-shadow: 0 0 24px rgba(251,191,36,0.15); }
+  .sd-text h2 { font-size: 24px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .sd-text p { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+  .sd-layers { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+  .sd-layer-tag { padding: 5px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+  .section-divider.compute .sd-layer-tag { background: var(--s1-dim); color: var(--s1-tag-text); }
+  .section-divider.intelligence .sd-layer-tag { background: var(--s2-dim); color: var(--s2-tag-text); }
+  .section-divider.application .sd-layer-tag { background: var(--s3-dim); color: var(--s3-tag-text); }
+
+  /* ===== Container ===== */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* ===== Layer Cards — 通用 ===== */
+  .layer-card {
+    border-radius: 18px; border: 1px solid var(--border-base);
+    margin-bottom: 28px; overflow: visible; position: relative;
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  }
+  .layer-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  /* 板块一卡片 */
+  .sec-compute { background: rgba(8,20,45,0.78); }
+  .sec-compute:hover { box-shadow: 0 0 60px var(--glow-s1), 0 0 0 1px rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.3); }
+  .sec-compute .layer-header { background: var(--s1-header-bg); border-bottom-color: var(--s1-mid); }
+  .sec-compute .layer-num { background: rgba(56,189,248,0.55); box-shadow: 0 0 18px rgba(56,189,248,0.25); }
+  .sec-compute .section-label { color: var(--s1-tag-text); border-left-color: var(--s1); }
+  .sec-compute .section-label::after { background: linear-gradient(90deg, var(--s1), transparent); }
+  .sec-compute .tag { background: var(--s1-tag-bg); border-color: var(--s1-tag-border); color: var(--s1-tag-text); }
+  .sec-compute .tag:hover { background: var(--s1-mid); border-color: var(--s1-bright); }
+
+  /* 板块二卡片 */
+  .sec-intel { background: rgba(18,10,45,0.78); }
+  .sec-intel:hover { box-shadow: 0 0 60px var(--glow-s2), 0 0 0 1px rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.3); }
+  .sec-intel .layer-header { background: var(--s2-header-bg); border-bottom-color: var(--s2-mid); }
+  .sec-intel .layer-num { background: rgba(167,139,250,0.55); box-shadow: 0 0 18px rgba(167,139,250,0.25); }
+  .sec-intel .section-label { color: var(--s2-tag-text); border-left-color: var(--s2); }
+  .sec-intel .section-label::after { background: linear-gradient(90deg, var(--s2), transparent); }
+  .sec-intel .tag { background: var(--s2-tag-bg); border-color: var(--s2-tag-border); color: var(--s2-tag-text); }
+  .sec-intel .tag:hover { background: var(--s2-mid); border-color: var(--s2-bright); }
+
+  /* Agent 特殊高亮 — 仍在靛紫系内但加光晕 */
+  .layer-agent {
+    border-color: rgba(180,140,255,0.35);
+    box-shadow: 0 0 40px rgba(167,139,250,0.15), inset 0 0 60px rgba(167,139,250,0.05);
+    animation: agentGlow 4s ease-in-out infinite;
+  }
+  @keyframes agentGlow {
+    0%,100% { box-shadow: 0 0 40px rgba(167,139,250,0.15), inset 0 0 60px rgba(167,139,250,0.05); }
+    50% { box-shadow: 0 0 60px rgba(167,139,250,0.28), inset 0 0 80px rgba(167,139,250,0.10); }
+  }
+  .layer-agent .layer-num { background: rgba(160,130,255,0.65); animation: pulseNum 2s infinite; }
+  @keyframes pulseNum { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  .hot-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 12px;
+    background: rgba(180,140,255,0.25); color: #d4c8ff;
+    border: 1px solid rgba(180,140,255,0.45);
+    margin-left: 8px; vertical-align: middle; animation: pulseBadge 2s infinite;
+  }
+  @keyframes pulseBadge { 0%,100%{opacity:1} 50%{opacity:0.65} }
+
+  /* 板块三卡片 */
+  .sec-app { background: rgba(35,20,8,0.78); }
+  .sec-app:hover { box-shadow: 0 0 60px var(--glow-s3), 0 0 0 1px rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.25); }
+  .sec-app .layer-header { background: var(--s3-header-bg); border-bottom-color: var(--s3-mid); }
+  .sec-app .layer-num { background: rgba(251,191,36,0.5); box-shadow: 0 0 18px rgba(251,191,36,0.2); }
+  .sec-app .section-label { color: var(--s3-tag-text); border-left-color: var(--s3); }
+  .sec-app .section-label::after { background: linear-gradient(90deg, var(--s3), transparent); }
+  .sec-app .tag { background: var(--s3-tag-bg); border-color: var(--s3-tag-border); color: var(--s3-tag-text); }
+  .sec-app .tag:hover { background: var(--s3-mid); border-color: var(--s3-bright); }
+
+  /* 通用卡片结构 */
+  .layer-header {
+    display: flex; align-items: flex-start; gap: 16px; padding: 24px 32px;
+    border-bottom: 1px solid var(--border-base); cursor: pointer; user-select: none;
+  }
+  .layer-num {
+    min-width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: white; flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    letter-spacing: 0;
+  }
+  .layer-title-block { flex: 1; }
+  .layer-name { font-size: 22px; font-weight: 800; color: white; line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.3px; }
+  .layer-tagline { font-size: 15px; color: var(--text-secondary); line-height: 1.6; font-weight: 400; }
+  .layer-toggle { font-size: 22px; color: var(--text-muted); transition: transform 0.3s; margin-top: 6px; }
+  .layer-card.collapsed .layer-toggle { transform: rotate(-90deg); }
+
+  .layer-body {
+    padding: 32px; transition: max-height 0.4s ease, opacity 0.4s ease;
+    max-height: 4000px; opacity: 1; overflow: hidden;
+  }
+  .layer-card.collapsed .layer-body { max-height: 0; opacity: 0; padding: 0 32px; }
+
+  .summary-text {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.85;
+    margin-bottom: 24px; padding: 16px 20px; background: rgba(0,0,0,0.25);
+    border-radius: 10px; border-left: 4px solid rgba(255,255,255,0.12);
+  }
+  .section-row { margin-bottom: 24px; }
+  .section-label {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.4px;
+    margin-bottom: 12px; padding-left: 14px; border-left: 3px solid;
+    line-height: 1.5; display: flex; align-items: center; gap: 8px;
+    position: relative;
+  }
+  .section-label::after {
+    content: ''; display: inline-block; width: 32px; height: 1px;
+    flex-shrink: 0; opacity: 0.3;
+  }
+  .tags-wrap { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 2px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 16px; border-radius: 100px; border: 1px solid;
+    font-size: 14px; cursor: default; transition: all 0.2s;
+    position: relative; white-space: nowrap;
+  }
+  .tag.has-tip { cursor: help; }
+  .tag.has-tip::after {
+    content: '?'; width: 17px; height: 17px; border-radius: 50%;
+    background: rgba(255,255,255,0.12); font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; line-height: 17px; text-align: center;
+  }
+
+  .update-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 12px;
+    background: rgba(251,191,36,0.2); color: var(--s3-tag-text);
+    border: 1px solid rgba(251,191,36,0.35); margin-left: 8px; vertical-align: middle;
+  }
+
+  /* ===== 竞争格局面板 — 重构版 ===== */
+  .competition-panel {
+    border-radius: 14px; padding: 20px 24px;
+    margin-top: 8px; margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(6px);
+  }
+  .competition-title {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--text-muted); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .competition-title::before { content: '⚡'; font-size: 13px; }
+  .comp-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .comp-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 16px 18px;
+    transition: all 0.3s;
+  }
+  .comp-card:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
+  .comp-card-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .comp-flag {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+    padding: 4px 12px; border-radius: 6px; white-space: nowrap;
+  }
+  .comp-flag.us { background: var(--us-bg); border: 1px solid var(--us-border); color: var(--us-text); }
+  .comp-flag.cn { background: var(--cn-bg); border: 1px solid var(--cn-border); color: var(--cn-text); }
+  .comp-flag.cn-lead { background: var(--cn-lead-bg); border: 1px solid var(--cn-lead-border); color: var(--cn-lead-text); }
+  .comp-flag.other { background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.28); color: #c4bbfa; }
+  .comp-strength {
+    display: flex; align-items: center; gap: 6px; margin-left: auto;
+  }
+  .comp-strength-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .comp-strength-dot.filled { background: currentColor; }
+  .comp-strength-dot.empty { border: 1px solid rgba(255,255,255,0.15); }
+  .comp-content { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+  .comp-content strong { color: var(--text-primary); }
+
+  /* ===== Tooltip ===== */
+  .tooltip-global {
+    position: fixed; z-index: 9999; max-width: 420px;
+    background: rgba(13,26,48,0.96); border: 1px solid rgba(96,165,250,0.4);
+    border-radius: 14px; padding: 20px 22px;
+    pointer-events: none; opacity: 0; transform: translateY(6px);
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(96,165,250,0.08);
+    backdrop-filter: blur(12px);
+  }
+  .tooltip-global.visible { opacity: 1; transform: translateY(0); }
+  .tt-term {
+    font-size: 16px; font-weight: 700; color: var(--accent-blue);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .tt-term::before {
+    content: ''; width: 6px; height: 6px; background: #4ade80;
+    border-radius: 50%; flex-shrink: 0;
+  }
+  .tt-body { font-size: 15px; color: var(--text-secondary); line-height: 1.8; }
+  .tt-category {
+    display: inline-block; margin-top: 10px; padding: 3px 12px;
+    border-radius: 100px; font-size: 12px;
+    background: rgba(96,165,250,0.15); color: var(--accent-blue);
+    border: 1px solid rgba(96,165,250,0.25);
+  }
+  .tt-source { display: block; margin-top: 8px; font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+  /* ===== Layer Connector ===== */
+  .layer-connector {
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+    height: 40px; position: relative;
+  }
+  .layer-connector::before, .layer-connector::after {
+    content: ''; width: 2px; height: 18px;
+    background: linear-gradient(180deg, transparent, rgba(56,189,248,0.35), transparent);
+    animation: connPulse 2s ease-in-out infinite;
+  }
+  .layer-connector::after { animation-delay: 0.5s; }
+  @keyframes connPulse {
+    0%,100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== Hint Bar ===== */
+  .hint-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; padding: 16px 24px;
+    background: rgba(96,165,250,0.06); border: 1px solid rgba(96,165,250,0.15);
+    border-radius: 12px; margin-bottom: 28px; max-width: 1400px; margin-left: auto; margin-right: auto;
+    font-size: 14px; color: var(--text-secondary);
+  }
+  .hint-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(96,165,250,0.2); border: 1px solid rgba(96,165,250,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--accent-blue); flex-shrink: 0;
+  }
+
+  /* ===== Footer ===== */
+  .page-footer {
+    text-align: center; padding: 36px 40px 56px;
+    color: var(--text-muted); font-size: 13px;
+    border-top: 1px solid rgba(96,165,250,0.08);
+  }
+  .page-footer strong { color: var(--text-secondary); }
+
+  /* ===== 每日AI快讯 ===== */
+  .daily-news {
+    max-width: 1400px; margin: 28px auto 0; padding: 0 40px;
+  }
+  .daily-news-inner {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(96,165,250,0.06); border: 1px solid rgba(96,165,250,0.18);
+    border-radius: 12px; padding: 14px 20px;
+    backdrop-filter: blur(12px); overflow: hidden;
+    position: relative;
+  }
+  .dn-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: var(--accent-blue);
+    white-space: nowrap; flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .dn-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
+  .dn-list { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .dn-list::-webkit-scrollbar { height: 0; }
+  .dn-item {
+    font-size: 14px; color: var(--text-secondary); white-space: nowrap;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .dn-item:hover { color: var(--text-primary); }
+  .dn-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-right: 6px;
+    font-weight: 600; letter-spacing: 0.3px;
+  }
+  .dn-badge.hot { background: rgba(239,68,68,0.2); color: #fca5a5; }
+  .dn-badge.new { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .dn-date { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+  @media (max-width: 768px) {
+    .daily-news { padding: 0 12px; }
+    .daily-news-inner { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
+    .dn-list { gap: 20px; }
+    .dn-item { font-size: 13px; }
+  }
+
+  /* ===== Canvas Particles ===== */
+  #particleCanvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  body > *:not(#particleCanvas):not(.tooltip-global):not(#duelOverlay) { position: relative; z-index: 1; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .container { padding: 0 12px 48px; }
+    .hero { padding: 40px 16px 28px; min-height: 360px; }
+    .hero h1 { font-size: 28px; }
+    .hero-sub { font-size: 15px; }
+    .hero-stats { gap: 20px; }
+    .hero-stat .num { font-size: 26px; }
+    .hero-arch { gap: 8px; margin-top: 28px; }
+    .arch-pill { font-size: 12px; padding: 8px 14px; }
+    .arch-arrow { display: none; }
+    .layer-header { padding: 16px 16px; gap: 12px; }
+    .layer-name { font-size: 16px; }
+    .layer-tagline { font-size: 14px; }
+    .layer-num { min-width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
+    .layer-body { padding: 16px; }
+    .layer-card.collapsed .layer-body { padding: 0 16px; }
+    .layer-toggle { font-size: 18px; }
+    .summary-text { font-size: 14px; padding: 12px 14px; }
+    .section-row { margin-bottom: 18px; }
+    .tag { font-size: 13px; padding: 6px 12px; }
+    .tags-wrap { gap: 8px; }
+    .tooltip-global { max-width: min(360px, 90vw); }
+    .section-divider { padding: 0 12px; margin: 4px 0 20px; }
+    .section-divider-inner { padding: 16px 16px; flex-wrap: wrap; }
+    .sd-layers { display: none; }
+    .sd-text h2 { font-size: 20px; }
+    .sd-text p { font-size: 13px; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .sticky-nav-inner { padding: 0 12px; }
+    .nav-label { display: none; }
+    .hint-bar { margin: 0 12px 20px; padding: 12px 16px; font-size: 13px; }
+    .duel-panels { flex-direction: column; }
+    .duel-modal { max-width: 100%; border-radius: 14px; padding: 20px 16px; }
+    .duel-panel { min-width: 100%; }
+    .duel-img-wrap { height: 180px; }
+    .page-footer { padding: 28px 16px 40px; font-size: 12px; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 24px; }
+    .hero-stats { flex-direction: column; gap: 14px; }
+    .hero-stat .num { font-size: 22px; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .layer-connector { height: 28px; }
+    .layer-connector::before, .layer-connector::after { height: 12px; }
+  }
+
+  /* ========================================
+     双雄对决模态窗 — Duel Modal
+     ======================================== */
+  .duel-overlay {
+    position: fixed; inset: 0; z-index: 10000 !important;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .duel-overlay.active { opacity: 1; pointer-events: auto; }
+  .duel-modal {
+    background: linear-gradient(160deg, rgba(18,22,40,0.98) 0%, rgba(10,14,30,0.99) 100%);
+    border: 1px solid rgba(100,140,220,0.25);
+    border-radius: 20px;
+    box-shadow: 0 0 60px rgba(80,140,240,0.18), 0 20px 80px rgba(0,0,0,0.6);
+    width: 100%; max-width: 1100px; max-height: 88vh;
+    overflow-y: auto;
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    position: relative;
+  }
+  .duel-overlay.active .duel-modal {
+    transform: translateY(0) scale(1);
+  }
+  .duel-modal::-webkit-scrollbar { width: 6px; }
+  .duel-modal::-webkit-scrollbar-track { background: transparent; }
+  .duel-modal::-webkit-scrollbar-thumb { background: rgba(100,140,220,0.3); border-radius: 3px; }
+
+  .duel-close {
+    position: absolute; top: 16px; right: 20px;
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; color: rgba(255,255,255,0.7);
+    font-size: 20px; cursor: pointer; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s;
+  }
+  .duel-close:hover {
+    background: rgba(255,70,70,0.2);
+    border-color: rgba(255,100,100,0.4);
+    color: #fff;
+  }
+
+  .duel-header {
+    padding: 28px 32px 12px;
+    text-align: center;
+  }
+  .duel-concept-name {
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, #f0f4ff 0%, #a0c4ff 50%, #c4b5fd 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .duel-concept-sub {
+    font-size: 13px; color: rgba(200,210,240,0.5);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+
+  /* VS 分隔 */
+  .duel-vs-bar {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 32px 8px; gap: 12px;
+  }
+  .duel-vs-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(100,140,220,0.35), transparent); }
+  .duel-vs-badge {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(100,140,240,0.2), rgba(160,120,240,0.2));
+    border: 1px solid rgba(140,160,240,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; color: rgba(200,210,255,0.9);
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 24px rgba(100,140,240,0.15);
+  }
+
+  /* 双栏面板 */
+  .duel-panels {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; padding: 8px 32px 32px;
+  }
+  .duel-panel {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .duel-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .duel-panel.global {
+    border-color: rgba(100,180,255,0.15);
+    box-shadow: 0 0 30px rgba(60,140,240,0.06);
+  }
+  .duel-panel.global::before {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #818cf8);
+  }
+  .duel-panel.china {
+    border-color: rgba(255,140,80,0.15);
+    box-shadow: 0 0 30px rgba(240,100,50,0.06);
+  }
+  .duel-panel.china::before {
+    background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24);
+  }
+
+  .duel-panel-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .duel-panel.global .duel-panel-tag {
+    background: rgba(59,130,246,0.15); color: #60a5fa;
+  }
+  .duel-panel.china .duel-panel-tag {
+    background: rgba(249,115,22,0.15); color: #fb923c;
+  }
+
+  /* 图片区 */
+  .duel-img-wrap {
+    width: 100%; height: 220px; border-radius: 12px;
+    overflow: hidden; margin-bottom: 8px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(135deg, rgba(15,23,42,0.8) 0%, rgba(30,41,59,0.9) 100%);
+  }
+  .duel-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+  }
+  .duel-panel:hover .duel-img-wrap img {
+    transform: scale(1.06);
+  }
+  .duel-img-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    border-radius: 12px;
+    z-index: 2;
+  }
+  .duel-panel.global .duel-img-glow {
+    box-shadow: inset 0 0 60px rgba(59,130,246,0.12);
+  }
+  .duel-panel.china .duel-img-glow {
+    box-shadow: inset 0 0 60px rgba(249,115,22,0.12);
+  }
+  /* 图片底部渐变遮罩+标题 */
+  .duel-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: linear-gradient(to top, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.6) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .duel-img-caption {
+    position: absolute;
+    bottom: 10px; left: 12px; right: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    text-align: left;
+    line-height: 1.4;
+    z-index: 3;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .duel-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.15); font-size: 48px;
+  }
+
+  /* 公司信息 */
+  .duel-company-name {
+    font-size: 20px; font-weight: 700; color: #e8ecf4;
+    margin-bottom: 2px;
+  }
+  .duel-company-loc {
+    font-size: 12px; color: rgba(200,210,240,0.45);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .duel-company-desc {
+    font-size: 13px; color: rgba(200,210,240,0.65);
+    line-height: 1.6; margin-bottom: 18px;
+  }
+
+  /* 指标对比 */
+  .duel-metrics-title {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(200,210,240,0.4);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .duel-metric-row {
+    display: flex; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 13px;
+  }
+  .duel-metric-label { flex: 1; color: rgba(200,210,240,0.55); font-size: 12px; }
+  .duel-metric-val {
+    font-weight: 700; font-size: 15px; text-align: right;
+    min-width: 80px;
+  }
+  .duel-panel.global .duel-metric-val { color: #93c5fd; }
+  .duel-panel.china .duel-metric-val { color: #fdba74; }
+  .duel-metric-unit {
+    font-size: 10px; font-weight: 400; color: rgba(200,210,240,0.35);
+    margin-left: 2px;
+  }
+
+  /* 触发按钮 */
+  .duel-trigger {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 14px;
+    font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    color: rgba(200,210,240,0.55);
+    margin-left: 4px;
+  }
+  .duel-trigger:hover {
+    background: rgba(100,160,240,0.12);
+    border-color: rgba(100,160,240,0.35);
+    color: #a0c8ff;
+    box-shadow: 0 0 16px rgba(80,140,240,0.15);
+  }
+  .duel-trigger-icon {
+    font-size: 13px;
+    transition: transform 0.3s;
+  }
+  .duel-trigger:hover .duel-trigger-icon {
+    transform: rotate(90deg);
+  }
+
+  /* 移动端适配 */
+  @media (max-width: 768px) {
+    .duel-panels { grid-template-columns: 1fr; gap: 16px; padding: 8px 16px 24px; }
+    .duel-header { padding: 24px 16px 8px; }
+    .duel-concept-name { font-size: 22px; }
+    .duel-img-wrap { height: 160px; }
+    .duel-modal { max-width: 100%; border-radius: 14px; }
+    .duel-vs-bar { padding: 0 16px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<!-- ===== 粘性导航 ===== -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="sticky-nav-inner">
+    <span class="nav-section-tag s1">算力底座</span>
+    <div class="nav-dot-group">
+      <a class="nav-dot s1" href="#layer1" title="L1 能源与基建"></a>
+      <span class="nav-separator"></span>
+      <a class="nav-dot s1" href="#layer2" title="L2 芯片与半导体"></a>
+      <span class="nav-separator"></span>
+      <a class="nav-dot s1" href="#layer3" title="L3 算力设施与云"></a>
+    </div>
+    <span class="nav-separator" style="width:20px;"></span>
+    <span class="nav-section-tag s2">智能核心</span>
+    <div class="nav-dot-group">
+      <a class="nav-dot s2" href="#layer4" title="L4 大模型"></a>
+      <span class="nav-separator"></span>
+      <a class="nav-dot s2" href="#layer5" title="L5 AI Agent"></a>
+    </div>
+    <span class="nav-separator" style="width:20px;"></span>
+    <span class="nav-section-tag s3">应用生态</span>
+    <div class="nav-dot-group">
+      <a class="nav-dot s3" href="#layer6" title="L6 行业智能"></a>
+      <span class="nav-separator"></span>
+      <a class="nav-dot s3" href="#layer7" title="L7 具身智能"></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero" id="heroSection">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">前沿科技知识图谱 · 持续更新至2026年</div>
+    <h1>人工智能完整产业链全景图</h1>
+    <p class="hero-sub">从算力底座到智能应用 · 三大板块 · 七层产业链 · 全球竞争格局</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num" data-target="3">0</span><span class="lbl">产业板块</span></div>
+      <div class="hero-stat"><span class="num" data-target="7">0</span><span class="lbl">产业层级</span></div>
+      <div class="hero-stat"><span class="num" data-target="60">0</span><span class="lbl">细分领域</span></div>
+      <div class="hero-stat"><span class="num" data-target="40">0</span><span class="lbl">术语解释</span></div>
+    </div>
+    <div class="hero-arch">
+      <div class="arch-pill compute">🔩 算力底座 (L1-L3)</div>
+      <div class="arch-arrow"><span class="arch-arrow-line"></span></div>
+      <div class="arch-pill intelligence">🧠 智能核心 (L4-L5)</div>
+      <div class="arch-arrow"><span class="arch-arrow-line"></span></div>
+      <div class="arch-pill application">🌐 应用生态 (L6-L7)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOOLTIP ===== -->
+<div class="tooltip-global" id="globalTooltip">
+  <div class="tt-term" id="ttTerm"></div>
+  <div class="tt-body" id="ttBody"></div>
+  <span class="tt-category" id="ttCat"></span>
+  <span class="tt-source" id="ttSource"></span>
+</div>
+
+<!-- ===== HINT ===== -->
+<div class="hint-bar" style="margin-top:24px;">
+  <div class="hint-icon">?</div>
+  带有 <strong style="color:var(--accent-blue)">?</strong> 标记的术语可悬停查看通俗解释 · 点击卡片标题可折叠/展开各层级 · 各层级含全球竞争格局分析
+</div>
+
+<!-- ===== DAILY NEWS ===== -->
+<div class="daily-news">
+  <div class="daily-news-inner">
+    <div class="dn-label"><span class="dn-dot"></span> 每日AI快讯</div>
+    <div class="dn-list" id="newsList">
+            <span class="dn-item"><span class="dn-badge hot">大模型</span> MiniMax发布M3大模型，编程超越GPT-5.5</span>
+      <span class="dn-item"><span class="dn-badge new">芯片</span> 英伟达发布RTX Spark芯片，AI算力达1PFLOP</span>
+      <span class="dn-item"><span class="dn-badge hot">融资</span> 智谱AI启动科创板二次上市，拟募150亿元</span>
+    </div>
+    <div class="dn-date" id="newsDate">2026-06-04</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  板块一：算力底座                                              -->
+<!-- ============================================================ -->
+<div class="section-divider compute" id="sec-compute-divider">
+  <div class="section-divider-inner">
+    <div class="sd-bg" style="background-image:url('img_compute.png')"></div>
+    <div class="sd-overlay"></div>
+    <div class="sd-content">
+      <div class="sd-icon">🔩</div>
+      <div class="sd-text">
+        <h2>板块一：算力底座</h2>
+        <p>AI产业的物理基石 · 从能源电力到芯片算力，构建AI运行所需的全部硬件基础设施</p>
+      </div>
+      <div class="sd-layers">
+        <span class="sd-layer-tag">L1 能源与基建</span>
+        <span class="sd-layer-tag">L2 芯片与半导体</span>
+        <span class="sd-layer-tag">L3 算力设施与云</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== L1: 能源与基础设施 ===== -->
+<div class="layer-card sec-compute collapsed" id="layer1">
+  <div class="layer-header" onclick="toggleLayer('layer1')">
+    <div class="layer-num">1</div>
+    <div class="layer-title-block">
+      <div class="layer-name">能源与基础设施</div>
+      <div class="layer-tagline">AI的"水电煤" · AI本质是电力驱动的计算产业，能源成本和散热能力直接决定算力中心的选址与运营</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">AI运行需要消耗大量电力——一个大型AI数据中心的用电量相当于一座中型城市。能源的获取成本、绿色程度，直接决定AI企业的运营成本和碳排放责任。2025年全球AI数据中心电力消耗约1000亿度/年（估算），全球数据中心总用电预计2030年将翻倍至约1万亿度（IEA预测）。2026年5月，国家发改委等四部门联合发布《关于促进人工智能与能源双向赋能的行动方案》，标志着AI能源协同发展上升为国家战略。</div>
+    <div class="section-row">
+      <div class="section-label">能源供给方式</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="AI用电规模" data-body="一个十万卡级AI数据中心年耗电量约15-20亿度，相当于一座50万人口城市的年用电量。全球AI用电2025年约1000亿度（估算），占全球发电总量约1%（IEA数据：全部数据中心2024年占全球发电量约1%）；预计2030年数据中心整体占全球发电量约3%（IEA预测），AI电力需求成为电网最大新增负荷之一。训练GPT-4一次耗电约5000万度。" data-cat="能源基础" data-source="国际能源署IEA Energy and AI报告（2025.4）">AI用电规模</span>
+        <span class="tag">光伏+风电</span>
+        <span class="tag has-tip" data-term="核电直供" data-body="数据中心直接接入核电机组，取得长期稳定低价的清洁电力。微软2023年与核聚变初创公司Helion签订全球首份核聚变购电协议，2025年7月Helion Orion核聚变电厂开工建设，计划2028年起采购核电。微软2024年9月还与Constellation Energy签订20年PPA，重启三哩岛核电站835MW机组专供AI数据中心——这是核电直供的标志性事件。亚马逊2024年以6.5亿美元收购Talen Energy旗下960MW核电配套数据中心园区。核电适合7×24小时不中断的AI训练负载。" data-cat="能源供给" data-source="微软/亚马逊官方公告；Helion Energy">核电直供<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l1-nuclear')">◆ 全球对标</span></span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">能源输配与配套</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="电网接入" data-body="超大规模数据中心对电网是极大挑战——一个500MW的园区相当于一座中型发电厂瞬时接入电网。中国拥有全球最强大的超高压输电网络，能够支撑东部沿海大密度AIDC集群；美国部分区域（如北弗吉尼亚）因电网瓶颈已限制新建数据中心。特高压输电是中国能源配套的独特优势。" data-cat="能源基础设施" data-source="国家电网/美国PJM电网公开资料">电网接入<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l1-uhv')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="储能系统" data-body="用大规模电池在电价低谷时储能、高峰时放电，降低数据中心用电成本。宁德时代储能电芯全球市占率36.5%连续4年居首；比亚迪2025年超越特斯拉成为全球最大储能系统集成商（市占率13%）。全球前十储能集成商中中国企业占8席，大量配套出口北美数据中心。" data-cat="能源配套" data-source="SNE Research/Benchmark Mineral Intelligence">储能系统<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l1-storage')">◆ 全球对标</span></span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">能效与绿色指标</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="PUE（电源使用效率）" data-body="数据中心总耗电÷IT设备耗电，PUE=1.0是理想值（所有电都给算力）。普通数据中心PUE约1.5-1.8（意味着30-50%的电浪费在散热、照明上）。液冷数据中心可做到PUE 1.05。全球平均PUE约1.5；中国要求新建大型数据中心PUE≤1.25，是全球最严标准之一。" data-cat="能效指标" data-source="绿色网格/中国信通院">PUE</span>
+        <span class="tag has-tip" data-term="绿电交易" data-body="企业通过市场化交易购买风电、光伏等绿色电力，实现数据中心清洁能源消费。中国是全球最大绿电生产国，绿电交易量2025年达3285亿千瓦时，同比增长38%。绿电交易是数据中心实现碳中和目标的核心路径之一，与PUE指标共同构成绿色数据中心评价体系。" data-cat="绿色指标" data-source="国家能源局/中国电力企业联合会">绿电交易</span>
+        <span class="tag has-tip" data-term="碳足迹" data-body="数据中心全生命周期（建设、运营、退役）产生的二氧化碳排放量。AI训练的高能耗特性使其碳足迹远高于传统IT负载。欧盟已要求数据中心披露碳足迹信息，中国也在推进数据中心碳排放核算标准。降低碳足迹需要通过提升PUE、增加绿电比例、优化芯片能效等多路径协同。" data-cat="绿色指标" data-source="欧盟绿色协议/中国信通院">碳足迹</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L1 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content">超大规模数据中心建设全球领先，微软、谷歌、亚马逊、Meta四家2025年资本开支合计超3000亿美元。<strong>在核电直供布局上全球领先</strong>：微软重启三哩岛核电站（835MW）、签约Helion核聚变供电；亚马逊收购核电配套园区。2025年12月FERC批准数据中心直连发电厂新规，突破传统电网接入模式。但电网老化制约部分地区AIDC扩张。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn-lead">🇨🇳 中国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span></span>
+          </div>
+          <div class="comp-content"><strong>特高压输电</strong>和<strong>风光新能源装机量</strong>全球第一（2025年底风光装机达18.4亿千瓦，历史性超越火电），为东部沿海建设超大规模AIDC集群提供了能源基础。宁德时代储能电芯全球市占率36.5%居首，比亚迪2025年超越特斯拉成为全球最大储能系统集成商。PUE管控标准（≤1.25）全球最严，倒逼节能技术创新。中国是全球最大绿电生产国，绿电交易量2025年达3285亿千瓦时，同比增长38%。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layer-connector"></div>
+
+<!-- ===== L2: 芯片与半导体 ===== -->
+<div class="layer-card sec-compute collapsed" id="layer2">
+  <div class="layer-header" onclick="toggleLayer('layer2')">
+    <div class="layer-num">2</div>
+    <div class="layer-title-block">
+      <div class="layer-name">芯片与半导体</div>
+      <div class="layer-tagline">算力核心与制造基础 · AI芯片决定性能上限，半导体材料设备是中美科技竞争最激烈的"卡脖子"环节</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">芯片是AI的"心脏"。一颗芯片从沙子到成品，要经过上百道工序，涉及几十种关键材料和设备——这是全球科技竞争最激烈的"卡脖子"环节。英伟达因此成为全球市值最高公司，2026年5月市值突破5.5万亿美元。但随着美国芯片出口管制升级，中国国产替代加速推进。</div>
+    <div class="section-row">
+      <div class="section-label">半导体材料与设备</div>
+      <div class="tags-wrap">
+        <span class="tag">硅片</span>
+        <span class="tag has-tip" data-term="光刻胶" data-body="芯片制造中的&ldquo;感光油漆&rdquo;。在硅片上涂一层光刻胶，用紫外线照射后曝光部分被冲洗掉，留下精确的电路图形。高端ArF光刻胶被日本TOK、JSR、信越化学及美国DuPont四家主导，合计占全球市场超85%。国产企业南大光电已实现28nm ArF光刻胶规模化量产，国内市场份额超过20%；徐州博康也在加速追赶。" data-cat="关键材料" data-source="SEMI行业报告/南大光电公告">光刻胶<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l2-photoresist')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="掩膜版" data-body="芯片制造的&ldquo;母版模板&rdquo;，上面刻有芯片电路的完整设计图。一套先进EUV掩膜版造价超过1000万美元（约7000万人民币以上），精度直接决定芯片能做多小。日本凸版印刷、大日本印刷（DNP）垄断高端市场；国内清溢光电是龙头，但在最先进制程上存在差距。" data-cat="关键材料" data-source="半导体行业通用知识">掩膜版<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l2-photomask')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="光刻机" data-body="被誉为芯片制造皇冠上的明珠。荷兰ASML是全球唯一能生产EUV（极紫外）光刻机的企业，一台EUV光刻机售价超2亿美元，2025年出货约60台。2023年起美国施压荷兰禁止向中国出口EUV光刻机，已出口的DUV光刻机维修零件也受限。国产光刻机中，上海微电子SMEE已实现28nm工艺（SSA800系列，2025年交付中芯国际），但14nm以下制程仍在突破中。" data-cat="关键设备" data-source="ASML财报/上海微电子官方资料">光刻机<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l2-litho')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="CMP设备" data-body="化学机械抛光设备——给芯片&ldquo;打磨抛光&rdquo;用的精密机器。每做完一层电路，必须用CMP磨平到纳米级才能继续。美国应用材料、日本荏原垄断高端市场。<strong>华海清科是国内CMP设备龙头</strong>，28nm以上工艺已实现量产供货，28nm以下正在突破，为半导体国产化重要突破口。" data-cat="关键设备" data-source="中国电子材料行业协会/华海清科年报">CMP设备</span>
+        <span class="tag has-tip" data-term="EDA工具" data-body="芯片设计师的&ldquo;超级CAD软件&rdquo;。现代芯片有几百亿个晶体管，必须依赖EDA自动完成设计、验证和优化。全球被美国Synopsys（新思科技）、Cadence（铿腾）和德国Mentor（西门子旗下）三家垄断，合计市占率超过80%。2023年美国将三家公司对华业务纳入出口管制。国产EDA：华大九天（A股上市）在模拟EDA领域已具备竞争力，数字EDA领域仍有差距；华为已在内部实现部分EDA国产化替代。" data-cat="设计工具" data-source="EDA Consortium/华大九天年报">EDA工具</span>
+        <span class="tag has-tip" data-term="IP核" data-body="芯片设计中可复用的&ldquo;功能积木&rdquo;。设计师购买经过验证的IP核（如CPU核心、USB接口电路），拼装成完整芯片，大幅缩短设计周期。ARM公司（英国，软银旗下）靠卖IP授权成为全球最重要的芯片知识产权公司，2025年市值超过1500亿美元，绝大多数手机芯片均基于ARM架构。" data-cat="设计组件" data-source="ARM官方资料/软银财报">IP核</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">AI计算芯片</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="GPU（图形处理器）" data-body="原本给游戏渲染用的芯片，但并行计算能力非常适合AI训练。英伟达H100售价约2.5-4万美元（约18-30万元人民币），训练GPT-4级模型需要数万颗。GPU是当前AI算力的绝对核心。<strong>英伟达全球AI加速器市场份额约80-90%</strong>（按收入计）。2026年5月英伟达市值突破5.5万亿美元。受出口管制，英伟达在中国AI加速器市场直接销售份额已降至极低水平，为华为昇腾等国产芯片提供了市场空间。" data-cat="计算芯片" data-source="英伟达财报/硅谷分析师报告">GPU<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l2-gpu')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="TPU（张量处理器）" data-body="谷歌专为AI设计的芯片，不对外销售但可在谷歌云上租用。已演进至TPU v8（2026年4月Google Cloud Next发布），v6（Trillium）于2024年发布，每芯片计算性能比前代提升4.7倍。谷歌持续加大TPU部署规模以减少对英伟达依赖。" data-cat="计算芯片" data-source="Google Cloud官方资料">TPU</span>
+        <span class="tag has-tip" data-term="ASIC（专用集成电路）" data-body="为特定任务量身定制的芯片，只做一件事但做到极致。效率高、功耗低，但不灵活。百度昆仑芯已发布第三代，主攻推理加速；阿里含光、字节跳动豆包芯片均在内部大规模使用；亚马逊Trainium2是全球最大规模自研AI训练芯片。" data-cat="计算芯片" data-source="百度/阿里/亚马逊官方资料">ASIC</span>
+        <span class="tag has-tip" data-term="FPGA（可编程门阵列）" data-body="功能不固定、可随时编程改变用途的芯片。赛灵思（已被AMD收购）和英特尔Altera是主要供应商，在通信基站AI加速领域广泛应用。国产方面，紫光国微、复旦微电子已具备部分中端FPGA产品线。" data-cat="计算芯片" data-source="半导体行业通用知识">FPGA</span>
+        <span class="tag has-tip" data-term="NPU（神经网络处理器）" data-body="专门针对神经网络优化的芯片，主要用在终端设备。华为麒麟9000s（国内首颗国产先进制程手机SoC）、苹果A18 Pro、高通骁龙8 Elite里都有NPU。<strong>华为昇腾也属于NPU架构，是国内AI云端芯片主力</strong>——2025年昇腾910C性能接近英伟达H100，910B已形成规模供货，支撑国内大量AI云服务商。" data-cat="计算芯片" data-source="华为/苹果官方资料">NPU</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">先进封装与存储</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="CoWoS先进封装" data-body="台积电独家技术——把GPU芯片和HBM内存&ldquo;面对面&rdquo;紧密集成，数据传输速度提高数十倍。英伟达H100/H200/B200全部采用此技术。产能极度紧张，是制约AI芯片出货量的瓶颈之一。台积电CoWoS持续大幅扩产，2025年月产能7.5-8万片晶圆，2026年计划再扩张至更高规模。" data-cat="先进封装" data-source="台积电官方技术资料">CoWoS</span>
+        <span class="tag has-tip" data-term="Chiplet小芯片技术" data-body="把大芯片拆分成多个小芯片再拼装。像乐高积木——单独制造每块比整体良率更高、成本更低。AMD靠此技术以低成本挑战英特尔。<strong>2025年中国已发布多项Chiplet国家标准</strong>，华为、中芯国际联合推进国产Chiplet生态，有望绕开先进光刻机限制实现高性能封装。" data-cat="先进封装" data-source="中国Chiplet技术标准联盟/华为">Chiplet</span>
+        <span class="tag has-tip" data-term="3D封装" data-body="把多层芯片像三明治一样垂直叠放并连通，节省空间、速度更快。与Chiplet经常结合使用。台积电SoIC、三星X-Cube是代表技术。" data-cat="先进封装" data-source="半导体行业通用知识">3D封装</span>
+        <span class="tag has-tip" data-term="HBM（高带宽内存）" data-body="专为AI设计的超高速内存，通过3D堆叠将多层内存芯片垂直连接，带宽是普通内存的十几倍。解决&ldquo;数据喂不饱GPU&rdquo;的瓶颈。<strong>SK海力士（韩国）、三星（韩国）、美光（美国）长期垄断供应</strong>。长鑫存储（合肥）已于2026年4月实现12层堆叠HBM3大规模量产，成为全球第四家HBM供应商，打破三巨头垄断格局。" data-cat="存储芯片" data-source="SK海力士/美光/长鑫存储官方">HBM<span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l2-hbm')">◆ 全球对标</span></span>
+        <span class="tag has-tip" data-term="DPU（数据处理器）" data-body="数据中心的&ldquo;智能快递分拣员&rdquo;，接管网络收发、加密解密等跑腿工作，让CPU和GPU专心计算。英伟达BlueField是代表产品，AMD和Marvel也有相应产品。" data-cat="处理器" data-source="英伟达官方资料">DPU</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">国产AI芯片进展 <span class="update-badge">2026最新</span></div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="华为昇腾" data-body="华为自研AI芯片系列（910B/910C/950等），采用NPU架构，是国内AI算力替代核心力量。<strong>2025年营收约75亿美元，预计2026年达120亿美元</strong>。昇腾384超节点已部署超500套。昇腾910C在中国AI加速器市场份额已超过30%，DeepSeek-V4已全面适配昇腾950。" data-cat="国产芯片" data-source="华为年报/IDC 2025年度报告">华为昇腾</span>
+        <span class="tag has-tip" data-term="寒武纪" data-body="国内AI芯片设计上市龙头（科创板），2026年Q1营收28.85亿元，同比增长约160%，延续盈利态势。思元590芯片已广泛应用于互联网、金融、交通领域。2025年首次实现年度盈利，标志着国产AI芯片进入&ldquo;商业正循环&rdquo;。" data-cat="国产芯片" data-source="寒武纪2026年Q1财报">寒武纪</span>
+        <span class="tag has-tip" data-term="海光信息" data-body="A股AI芯片概念核心标的，基于AMD Zen架构授权的x86 CPU+DCU（类GPU）组合方案，已进入多家央企/国企AI采购清单，2025年全年营收143.77亿元，同比增长56.92%，首次突破百亿大关。" data-cat="国产芯片" data-source="海光信息2025年年报">海光信息</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L2 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国绝对垄断</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span></span>
+          </div>
+          <div class="comp-content"><strong>英伟达</strong>主导全球AI加速器市场，份额约80-90%（按收入计）；<strong>AMD</strong>Instinct系列是唯一有效挑战者；<strong>谷歌TPU v8</strong>2026年4月发布，自研芯片生态持续壮大。2026年3月GTC发布Vera Rubin下一代计算平台。2026年4月美国众议院通过MATCH法案，拟对华为/中芯国际/长江存储/长鑫存储实施全面先进设备禁运。<strong>EDA工具</strong>：Synopsys+Cadence垄断80%+市场，出口管制影响深远。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag other">🇳🇱🇯🇵 荷/日不可或缺</span>
+            <span class="comp-strength" title="关键环节"><span class="comp-strength-dot filled" style="color:#c4bbfa"></span><span class="comp-strength-dot filled" style="color:#c4bbfa"></span><span class="comp-strength-dot filled" style="color:#c4bbfa"></span><span class="comp-strength-dot empty"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>ASML</strong>（荷兰）：全球唯一EUV光刻机生产商，卡住先进制程的咽喉要道。<strong>Tokyo Electron</strong>、<strong>Shin-Etsu</strong>（信越化学）等日本企业垄断高端光刻胶、半导体材料，全球依赖度极高。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国追赶</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content">中国在先进AI芯片（7nm以下）制造上受出口管制约束，但<strong>华为昇腾</strong>（推理性能接近H100）、<strong>寒武纪</strong>（商业化落地加速）已在国内AI算力市场形成替代。<strong>长鑫存储2026年4月实现12层HBM3量产</strong>，打破三巨头垄断。<strong>EUV光刻机仍是最大短板</strong>，封装领域Chiplet路线有望局部绕过光刻瓶颈。华为昇腾950PR于2026年3月进入量产，DeepSeek-V4已全面适配。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layer-connector"></div>
+
+<!-- ===== L3: 算力设施与云平台 ===== -->
+<div class="layer-card sec-compute collapsed" id="layer3">
+  <div class="layer-header" onclick="toggleLayer('layer3')">
+    <div class="layer-num">3</div>
+    <div class="layer-title-block">
+      <div class="layer-name">算力设施与云平台</div>
+      <div class="layer-tagline">算力集群的载体与调度 · AIDC配套基础设施+高速网络协同+云平台实现算力资源按需分配</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">训练顶级大模型需要数千到数万颗GPU同时工作，算力中心则是让它们高效运转的物理载体——从电力接入、散热冷却，到高速互联、云平台调度，构成完整的AI算力底座。2025年全球AIDC市场规模近5000亿美元，增速超过30%，连续三年高速增长。</div>
+    <div class="section-row">
+      <div class="section-label">AI服务器与集群</div>
+      <div class="tags-wrap">
+        <span class="tag">AI服务器整机 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l3-server')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag">GPU集群</span>
+        <span class="tag has-tip" data-term="AIDC（AI数据中心）" data-body="专为AI训练和推理设计的算力基础设施。与普通数据中心最大区别：电力密度极高（每机柜100-300KW vs 普通5-20KW）、采用液冷散热、InfiniBand专用高速网络。投资一个万卡级AIDC需数十亿元。2025-2026年国内外密集上马AIDC项目，成为新基建投资重点。中国已建成运营或在建的万卡级智算集群超过40个（CNNIC第57次报告，2025年底数据）。" data-cat="基础设施" data-source="IDC/CNNIC中国互联网络发展报告">AIDC</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">数据中心配套</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="UPS不间断电源" data-body="相当于算力中心的&ldquo;保险丝+备用电池&rdquo;。当市政电网突然断电时，UPS能在毫秒内切换供电，保证服务器不会因为瞬间断电而损坏或丢失数据。银行系统、医院、AI中心都必须安装。一个万卡级AI数据中心需要配备数十台大功率UPS。" data-cat="基础设施" data-source="行业通用技术规范">UPS</span>
+        <span class="tag">制冷系统</span>
+        <span class="tag has-tip" data-term="液冷技术" data-body="用液体带走芯片热量的散热技术总称，比传统风冷效率高3-5倍。分为两大路线：冷板式液冷（主流，液体在金属冷板内流动，不直接接触芯片）和浸没式液冷（把整机泡进绝缘冷却液中，直接接触散热）。AI芯片单张GPU发热量相当于3台电热炉，液冷是高密度算力中心的必然选择。2026年5月，国家发改委等四部门联合发文，要求新建大型AI数据中心100%强制采用液冷散热，2028年前完成存量改造。" data-cat="基础设施" data-source="发改委/工信部《关于促进人工智能与能源双向赋能的行动方案》2026.5">液冷技术 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l3-cooling')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="浸没式冷却" data-body="液冷技术的一种高级形式——把服务器整机浸泡在绝缘冷却液里散热，液体与芯片直接接触。PUE（能效指标）可接近1.05，是目前最节能的散热方式。与&ldquo;液冷技术&rdquo;是包含关系：液冷是总称，浸没式是其中一种。" data-cat="基础设施" data-source="中兴通讯《相变浸没式液冷系统研究》">浸没式冷却</span>
+        <span class="tag">配电站</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">高速互联网络</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="NVLink/PCIe互联" data-body="NVLink是英伟达专用的芯片间&ldquo;高速公路&rdquo;，让多颗GPU像一颗超大GPU协同工作。PCIe是通用连接标准（像省道），NVLink是专用高速路。两者互补而非替代。NVLink 5.0（用于Blackwell架构）带宽已达1.8TB/s；下一代Rubin架构将采用NVLink 6.0，带宽再翻倍。" data-cat="互联技术" data-source="英伟达官方技术文档">NVLink/PCIe</span>
+        <span class="tag has-tip" data-term="InfiniBand网络" data-body="AI数据中心服务器间的&ldquo;超高速光纤公路&rdquo;，传输延迟低于2微秒（普通以太网数百微秒）。英伟达2019年收购Mellanox后长期主导此市场；但2025年成为AI后端网络格局的转折点——RoCEv2以太网份额已超65%，正式反超InfiniBand成为主流方案。英伟达自身也在推出Spectrum-X以太网产品线适应趋势。" data-cat="网络设备" data-source="Dell&#39;Oro Group 2025年报告/英伟达官方">InfiniBand</span>
+        <span class="tag has-tip" data-term="光模块" data-body="把电信号转化为光信号在光纤里传输的核心器件，是高速网络的&ldquo;翻译官&rdquo;。<strong>中国在光模块领域全球领先</strong>：中际旭创（全球第一，市占率约28-30%）、新易盛（全球第二，市占率约15-18%）合计市场份额超过43%；华工科技、光迅科技等也是全球前十大供应商。全球前十大光模块厂商中，中国企业占据7席，800G/1.6T高端市场占全球约65%，是AI产业链中国优势最突出的领域之一。" data-cat="光网络" data-source="LightCounting行业报告2025-2026年">光模块</span>
+        <span class="tag has-tip" data-term="CPO共封装光学" data-body="把光模块直接封装在交换机芯片旁边，大幅降低功耗和延迟。能让数据中心能耗降低30%以上，是下一代高速网络关键技术，预计2026-2027年进入商用。博通、英特尔（前硅光部门）引领技术方向；<strong>中国的澜起科技、光库科技等正积极布局CPO</strong>。" data-cat="光网络" data-source="博通/行业分析">CPO共封装光学</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">云服务模式</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="IaaS（基础设施即服务）" data-body="把服务器、存储、网络打包出租——像租毛坯房。企业按小时付费使用GPU服务器，不用花几百万买硬件。全球由AWS（亚马逊）、微软Azure、谷歌GCP三巨头主导，合计份额约65%。国内阿里云、腾讯云、华为云三强鼎立，合计份额约60-65%（IDC 2025H1数据），火山引擎（字节跳动）快速崛起进入前七。" data-cat="云服务" data-source="Synergy Research/IDC行业报告">IaaS <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l3-cloud')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="PaaS（平台即服务）" data-body="在IaaS之上提供完整开发环境——像租精装修房，拎包入住。开发者可直接调用现成AI能力，无需从零训练模型。微软Azure AI、谷歌Vertex AI、百度文心PaaS是主要平台。" data-cat="云服务" data-source="行业通用定义">PaaS</span>
+        <span class="tag has-tip" data-term="MLOps（机器学习运维平台）" data-body="管理AI模型&ldquo;从研发到上线&rdquo;全流程的自动化平台，相当于AI版的DevOps。企业大规模应用AI必须有MLOps支撑。美国Databricks估值超过620亿美元（2025年），是该领域最大独角兽。" data-cat="开发工具" data-source="Databricks官方资料">MLOps运维平台</span>
+        <span class="tag has-tip" data-term="向量数据库" data-body="专门存储AI理解的&ldquo;语义数据&rdquo;的数据库。按&ldquo;意思相近&rdquo;检索而非关键词匹配——搜&ldquo;汽车&rdquo;能找到&ldquo;轿车&rdquo;&ldquo;开车&rdquo;。<strong>Milvus（开源）和Zilliz Cloud（商业版）由中国团队（Zilliz公司，纽约+上海）主导开发，是全球使用最广泛的向量数据库</strong>，GitHub Star超3万，用户涵盖微软、IBM、AT&amp;T。" data-cat="数据组件" data-source="Zilliz官方资料/GitHub">向量数据库</span>
+        <span class="tag has-tip" data-term="隐私计算" data-body="让多方数据在&ldquo;不暴露原始数据&rdquo;的前提下联合分析。像两家医院联合研究但病人隐私不共享——&ldquo;只看结果，不看数据&rdquo;。对政府数据开放、医疗AI极重要。<strong>中国在联邦学习领域有优势</strong>：蚂蚁集团FATE框架是全球最早、使用最广的联邦学习开源框架。" data-cat="安全技术" data-source="行业通用定义/蚂蚁集团">隐私计算</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L3 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国主导</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content">AWS、Azure、GCP三巨头占据全球云计算约65%份额；<strong>英伟达</strong>长期主导AI高速互联网络，但以太网RoCEv2于2025年反超InfiniBand成为主流（份额超65%）；<strong>超大规模算力集群</strong>以美国为主——微软已完成10万卡集群部署，xAI Colossus集群（10万卡，122天建成）和Meta 24万卡集群规模更大。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn-lead">🇨🇳 中国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>光模块</strong>：中际旭创、新易盛稳居全球出货量前二，合计市场份额约43-48%；800G/1.6T高速光模块出货量占全球约65%。<strong>液冷整体解决方案</strong>：曙光数创、华为、中兴通讯已具备完整液冷数据中心交付能力。2026年起国家要求新建大型AI数据中心100%强制液冷散热，全球液冷数据中心建设增速第一，年新增装机规模超1GW。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国追赶</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>浪潮信息</strong>（全球AI服务器市占率全球第二、国内第一）、<strong>新华三</strong>、<strong>华为</strong>是国内三强。2025年国内AI服务器市场出货量增速超100%，规模已跻身全球前三。向量数据库Milvus/Zilliz由中国团队主导，全球领先。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ============================================================ -->
+<!--  板块二：智能核心                                              -->
+<!-- ============================================================ -->
+<div class="section-divider intelligence" id="sec-intel-divider">
+  <div class="section-divider-inner">
+    <div class="sd-bg" style="background-image:url('img_intelligence.png')"></div>
+    <div class="sd-overlay"></div>
+    <div class="sd-content">
+      <div class="sd-icon">🧠</div>
+      <div class="sd-text">
+        <h2>板块二：智能核心</h2>
+        <p>AI产业的智慧中枢 · 大模型赋予AI理解与生成能力，Agent让AI从"问答"进化为"自主行动"</p>
+      </div>
+      <div class="sd-layers">
+        <span class="sd-layer-tag">L4 大模型与多模态</span>
+        <span class="sd-layer-tag">L5 AI Agent ⭐</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== L4: 大模型与多模态 ===== -->
+<div class="layer-card sec-intel collapsed" id="layer4">
+  <div class="layer-header" onclick="toggleLayer('layer4')">
+    <div class="layer-num">4</div>
+    <div class="layer-title-block">
+      <div class="layer-name">大模型与多模态</div>
+      <div class="layer-tagline">AI的"通用大脑" · 海量数据训练后的理解与生成能力，是当前产业竞争的制高点</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">基础大模型就像"通用大脑"，谁掌握了强大的基础模型，谁就掌握了AI时代的核心资产。截至2026年5月，全球大模型竞争已进入"推理+Agent"新阶段——<strong>Anthropic Claude 4.7 Opus 在 LMSYS 盲测榜稳居全球第一</strong>，<strong>OpenAI GPT-5.5 SWE-bench Verified 88.7%</strong>，<strong>Google DeepMind Gemini 3.1 Pro 支持极大规模上下文窗口</strong>。中国军团（DeepSeek-V4、Qwen 3.7、豆包 Seed 2.0、GLM-5、Kimi K2.6）在开源生态、极致性价比和中文原生任务上已杀入全球前列，形成了不可忽视的第三极。</div>
+    <div class="section-row">
+      <div class="section-label">基础大模型</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="LLM（大语言模型）" data-body="用海量文本训练的超大型AI模型，能理解和生成人类语言。代表产品：Claude 4.7 Opus（Anthropic，LMSYS盲测全球第一）、GPT-5.5（OpenAI，Agent任务极稳）、Gemini 3.1 Pro（Google，数百万Token上下文）、DeepSeek-V4（深度求索，性价比之王）。2026年大模型竞争已从&ldquo;参数规模赛跑&rdquo;转向&ldquo;推理架构+Agent生态&rdquo;——Claude的Thinking架构引入运行时自我验证，DeepSeek的MoE架构大幅降低推理成本，标志着AI从&ldquo;大就是好&rdquo;到&ldquo;聪明才是好&rdquo;的范式转变。" data-cat="大模型" data-source="各公司官方/LMSYS评测">大语言模型（LLM） <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l4-llm')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="多模态模型" data-body="能同时处理文本、图片、音频、视频等多种输入模态的AI模型，侧重对多源信息的<strong>理解与分析</strong>。代表产品：Google Gemini 3.1 Pro（5模态，MMMU-Pro 80.5%）、字节豆包Seed 2.0 Pro（MMMU-Pro国产第一）、智谱GLM-5。而&ldquo;视频生成模型&rdquo;则侧重<strong>从零创建视频内容</strong>——两者是&ldquo;看懂&rdquo;与&ldquo;创作&rdquo;的区别。" data-cat="大模型" data-source="各公司官方/AI评测">多模态模型 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l4-multimodal')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="视频生成模型" data-body="通过AI技术<strong>从零创建视频内容</strong>，与多模态模型的&ldquo;理解&rdquo;能力本质不同。代表产品：字节Seedance 2.0（AA评分1213全球第一）、Google Veo 3.1（唯一48kHz对话同步）、阿里HappyHorse-1.0（无音频评分1357全球第一）、快手可灵3.0（4K/60fps）。AI视频正从短片生成向电影级工业制作演进。" data-cat="生成式AI" data-source="Artificial Analysis/各公司官方">视频生成模型 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l4-video')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag">代码模型</span>
+        <span class="tag has-tip" data-term="AI搜索引擎" data-body="将大模型能力与实时信息检索结合，直接生成带引用来源的答案，而非传统搜索的链接列表。代表产品：Perplexity AI（美国，月活4500万，估值200亿美元）、秘塔AI搜索（中国，月活1000万+，无广告纯净搜索）、360纳米搜索（中国，全场景分发）。AI搜索正从&ldquo;信息检索工具&rdquo;进化为&ldquo;知识引擎&rdquo;，2026年全球AI搜索市场规模预计超50亿美元。" data-cat="AI应用" data-source="行业分析">AI搜索引擎 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l4-search')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">🔴 第一梯队 · 全球顶尖</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="Claude 4.7 / 4.6 Opus" data-body="隶属 Anthropic（美国）。在 LMSYS 盲测榜上稳居全球第一。其「Thinking（慢思考）」架构引入了运行时计算（Test-time Compute），允许大模型在输出前进行自我验证。在 SWE-bench（真实软件工程评测）和复杂架构设计中，是目前全球程序员公认最强的代码工具。<strong>含 Thinking 推理版本</strong>。" data-cat="美国大模型·第一梯队" data-source="Anthropic官方/LMSYS评测">Claude 4.7/4.6 Opus</span>
+        <span class="tag has-tip" data-term="GPT-5.5 / 5.4 High" data-body="隶属 OpenAI（美国）。全新迭代版本。在 Terminal-Bench（终端多步 Agent 操作）和零错率（Zero-shot）高阶日常任务中极其稳定。其主要优势在于对复杂 AI Agent 框架的全面适配和高强度动作支持。<strong>含 Pro 系列</strong>。" data-cat="美国大模型·第一梯队" data-source="OpenAI官方公告">GPT-5.5/5.4 High</span>
+        <span class="tag has-tip" data-term="Gemini 3.1 Pro / 3.5 Flash" data-body="隶属 Google DeepMind（美国）。科学推理（GPQA Diamond 评测）和多模态逻辑的全球王者。最突出的是支持极大规模（可达数百万 Token）的上下文窗口，并且在超长文档的检索、分析密度上保持极高精确度。" data-cat="美国大模型·第一梯队" data-source="Google DeepMind官方">Gemini 3.1 Pro</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">🚀 第二梯队 · 海外强力追击者</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="Grok 4.20 / 4.1 Thinking" data-body="隶属 xAI（埃隆·马斯克旗下，美国）。凭借马斯克 X（原 Twitter）平台的实时独家数据源，其在「实时数据合成」和时效性资讯理解上具有无可比拟的优势。4.20 版本在数学（AIME）上逼近 OpenAI，成为全球新晋的搅局者。" data-cat="美国大模型·第二梯队" data-source="xAI官方资料">Grok 4.20/4.1</span>
+        <span class="tag has-tip" data-term="Muse Spark" data-body="隶属 Meta（美国）。Meta 2026 年新推出的自研多模态旗舰模型（与开源的 Llama 4 路线并行）。其在视觉逻辑推理（ARC-AGI）以及多语种通用泛化能力上，成功挤进了 LMSYS 榜单的全球前列。" data-cat="美国大模型·第二梯队" data-source="Meta官方公告">Muse Spark</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">🇨🇳 第三梯队 · 中国第一梯队 · 极致性价比与高阶推理</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="豆包 Seed 2.0 Pro" data-body="隶属字节跳动（中国）。目前在多个国际多模态基准（如 MMMU-Pro）上拿下国产综合第一。凭借庞大的生态、极佳的日常对话情商以及高吞吐量，它是国内外目前商业落地量极大的大模型。" data-cat="中国大模型·第三梯队" data-source="字节跳动官方">豆包 Seed 2.0 Pro</span>
+        <span class="tag has-tip" data-term="DeepSeek-V4 Pro / Flash" data-body="隶属深度求索（DeepSeek，中国·杭州）。全球「性价比之王」与「MoE（混合专家模型）架构风暴」的引领者。DeepSeek-V4 Pro 保持了近乎顶尖的性能，但其 API 调用成本（每百万 Token 的价格）仅为海外模型的几十分之一。其强化学习推理版在数学和代码上表现惊人。<strong>含 Thinking 推理模型</strong>。" data-cat="中国大模型·第三梯队" data-source="DeepSeek官方">DeepSeek-V4 Pro</span>
+        <span class="tag has-tip" data-term="通义千问 Qwen 3.7 Max / 3.5" data-body="隶属阿里巴巴（中国·杭州）。开源生态的最全统治者。Qwen 3.7 Max 的预览版不仅在中英文混合理解、复杂长文本（26万+ Token）处理上极为优异，其开源社区版本更是全球无数企业私有化部署的首选。" data-cat="中国大模型·第三梯队" data-source="阿里云官方">Qwen 3.7 Max</span>
+        <span class="tag has-tip" data-term="GLM-5.1 / GLM-5" data-body="隶属智谱 AI（中国）。国内学术与全栈自研的旗帜。GLM-5.1 在 SWE-bench 开源编程评测中表现极为抢眼，其中文注释质量、复杂工具链调用（Function Calling）能力在国内处于顶尖地位。" data-cat="中国大模型·第三梯队" data-source="智谱AI官方">GLM-5.1/GLM-5</span>
+        <span class="tag has-tip" data-term="Kimi K2.6 / K2.5 Thinking" data-body="隶属月之暗面（Moonshot AI，中国）。长文本赛道的开创者。升级到 K2.6 时代后，Kimi 将「长文本搜索」与「慢思考推理」深度结合，其推出的 Deep Research（深度研究）能力，可以自动检索数十个信源并生成数万字深度报告，长文逻辑几乎不降级。" data-cat="中国大模型·第三梯队" data-source="月之暗面官方">Kimi K2.6/K2.5</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">模型中间层</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="RAG（检索增强生成）" data-body="解决大模型&ldquo;知识过时&rdquo;和&ldquo;胡说八道&rdquo;的技术。AI回答前先检索相关文档，再基于找到的内容生成答案——像开卷考试而非凭记忆。企业用RAG把内部文档接入大模型，是最实用的企业AI落地方案之一。" data-cat="中间层" data-source="行业通用定义">RAG检索增强生成</span>
+        <span class="tag has-tip" data-term="Tool Calling（工具调用）" data-body="让AI大模型能主动&ldquo;使用工具&rdquo;——调用外部API、查天气、发邮件、操作数据库。让AI从&ldquo;纸上谈兵&rdquo;变成真正能干活的助手，是构建Agent的核心能力。" data-cat="中间层" data-source="行业通用定义">Tool Calling</span>
+        <span class="tag">知识库</span>
+        <span class="tag">工作流引擎</span>
+        <span class="tag">模型微调</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L4 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国绝对领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span></span>
+          </div>
+          <div class="comp-content"><strong>Claude 4.7 Opus 在 LMSYS 盲测榜稳居全球第一</strong>，Thinking 架构在代码工程领域被程序员公认为最强工具。<strong>GPT-5.5 High 在 Agent 多步操作中极其稳定</strong>，全面适配复杂 AI Agent 框架。<strong>Gemini 3.1 Pro 以数百万 Token 上下文窗口称霸科学推理</strong>。第二梯队中，<strong>Grok 4.20 凭借 X 平台实时数据成为新晋搅局者</strong>，Meta Muse Spark 在视觉推理上挤入全球前列。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国第三极</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>DeepSeek-V4 Pro</strong>以海外模型几十分之一的 API 调用成本保持近乎顶尖性能，「MoE 架构风暴」引领全球。<strong>Qwen 3.7 开源生态全球最全</strong>，是无数企业私有化部署首选。<strong>豆包 Seed 2.0 Pro 在多模态基准上拿下国产综合第一</strong>，商业落地量极大。<strong>GLM-5.1 在全栈自研和中文工具调用上达到国内顶尖</strong>，<strong>Kimi K2.6 以「长文本+慢思考」开创 Deep Research 深度研究新范式</strong>。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layer-connector"></div>
+
+<!-- ===== L5: AI Agent与智能体生态 ===== -->
+<div class="layer-card sec-intel layer-agent collapsed" id="layer5">
+  <div class="layer-header" onclick="toggleLayer('layer5')">
+    <div class="layer-num">5</div>
+    <div class="layer-title-block">
+      <div class="layer-name">AI Agent与智能体生态 <span class="hot-badge">🔥 2025-2026最热</span></div>
+      <div class="layer-tagline">从"回答问题"到"自主完成任务" · AI产业的范式跃迁，从工具升级为"数字员工"</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">2025年被业内称为"AI Agent元年"，2026年则进入"Agent爆发期"。如果说大模型让AI学会了"思考"，Agent则让AI学会了"行动"——它能自主制定计划、拆解步骤、调用工具、反复尝试，直到完成目标。与此同时，<strong>AI编程Agent</strong>（Claude Code、OpenAI Codex、Cursor）正成为最热门的Agent应用赛道，Claude Opus 4.8于2026年5月29日发布，编程Agent从"代码补全"进化为"自主软件工程师"。全球AI Agent市场规模2026年预计突破120亿美元，被视为通向AGI的关键路径。</div>
+    <div class="section-row">
+      <div class="section-label">Agent核心概念</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="AI Agent（智能体）" data-body="能自主感知环境、制定计划、调用工具、执行任务并反馈结果的AI系统。与普通AI&ldquo;问一句答一句&rdquo;不同，Agent能独立完成多步骤复杂任务。例如：你说&ldquo;帮我安排下周出差&rdquo;，Agent会自己查日历、订机票、订酒店、发邀请邮件——全程无需你逐步指示。2025-2026年，Agent正从技术概念走向商业落地，被视为AI从&ldquo;工具&rdquo;进化为&ldquo;数字员工&rdquo;的关键跃迁。" data-cat="Agent" data-source="OpenAI/Anthropic/行业分析">AI Agent</span>
+        <span class="tag has-tip" data-term="MCP（模型上下文协议）" data-body="Anthropic于2024年11月发布的开放标准协议，2025年12月捐赠给Linux基金会旗下Agentic AI Foundation（AAIF，创始成员含OpenAI、Google、Microsoft等），实现跨厂商共同治理。让AI大模型能安全地连接和使用外部数据源和工具——相当于给AI装上了标准化的&ldquo;插座&rdquo;。<strong>截至2026年Q1，公共注册MCP Server已超1.2万个，月SDK下载量达9700万次，80%的财富500强已使用MCP</strong>，正在成为AI与外部世界交互的事实行业标准。<strong>智能体的兴起与MCP密不可分——MCP是Agent调用外部工具的基础设施</strong>。" data-cat="Agent协议" data-source="Anthropic/Linux Foundation/MCP生态报告">MCP协议</span>
+        <span class="tag has-tip" data-term="A2A（Agent-to-Agent协议）" data-body="谷歌于2025年4月发布的开放协议，2025年6月捐赠给Linux基金会旗下AAIF。2026年4月9日发布v1.0正式版，让不同的AI Agent之间能互相发现、沟通和协作。相当于AI之间的&ldquo;社交网络协议&rdquo;——让采购Agent能自动找报价Agent询价比价。<strong>已有超过150家企业和组织（含AWS、Cisco、Google、IBM、Microsoft、Salesforce、SAP等）宣布支持A2A协议</strong>，是构建多Agent协作生态的核心技术标准。" data-cat="Agent协议" data-source="Google/Linux Foundation AAIF官方公告">A2A协议</span>
+        <span class="tag has-tip" data-term="Agentic AI（智能体AI）" data-body="以Agent为核心的AI范式，强调AI的自主性和行动力。不同于传统AI的被动响应，Agentic AI能主动理解目标、规划路径、自主决策。2025-2026年，Agentic AI已从&ldquo;下一个重大拐点&rdquo;演变为企业核心基础设施——世界经济论坛将其列为2026年三大AI趋势之一，62%的企业预期Agentic AI投资回报率超100%，51%大型企业已部署Agent AI。" data-cat="Agent范式" data-source="世界经济论坛/MIT Sloan/BCG行业报告">Agentic AI</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">Agent开发工具与平台</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="企业Agent平台" data-body="面向企业级部署的AI Agent构建与管理平台，实现从&ldquo;对话机器人&rdquo;到&ldquo;数字员工&rdquo;的升级。全球代表：Microsoft Copilot Studio（23万+组织使用）、Salesforce Agentforce（FY26 ARR达8亿美元）。国内代表：百度文心智能体（政务/企业场景领先）。提供零代码构建、工作流编排、多Agent协作等核心能力。" data-cat="Agent平台" data-source="微软/Salesforce/百度官方">企业Agent平台 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l5-enterprise')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="扣子（Coze）" data-body="字节跳动出品的AI Agent构建平台，海外版Coze于2024年初上线，国内版扣子于2024年中上线。2026年1月升级至Coze 2.0，定位从对话AI工具升级为可长期规划的AI员工平台，全球开发者用户超200万。无需代码即可构建复杂Agent工作流，集成多家主流大模型，并提供微信、飞书、Discord等主流平台发布渠道，是国内Agent开发平台的头部产品。" data-cat="开发框架" data-source="字节跳动官方资料">扣子</span>
+        <span class="tag has-tip" data-term="Dify（开源Agent平台）" data-body="由中国团队（Dify.AI）开发的开源LLM应用开发平台，支持低代码构建AI工作流和Agent。<strong>GitHub Star超142,000，全球运行在140万+台机器上</strong>。2026年3月完成3000万美元Pre-A轮融资，估值1.8亿美元。商业版客户包括Maersk、Novartis等全球企业，Dify是全球开源Agent工具中商业化进展最快的项目之一。" data-cat="开发框架" data-source="Dify.AI官网/GitHub">Dify</span>
+        <span class="tag has-tip" data-term="Agent框架" data-body="开发AI Agent的技术脚手架。提供任务拆解、工具调用、记忆管理、对话状态等核心模块，让开发者不用从零构建。代表产品：<strong>LangChain</strong>（2026年3月GitHub Star突破100万，全球最流行的开源Agent框架）、AutoGPT（首个自主Agent实验，182K+ Stars）、CrewAI（多Agent协作首选框架，50K+ Stars）。" data-cat="开发框架" data-source="GitHub/行业分析">Agent框架</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">AutoGPT</span>
+        <span class="tag">CrewAI</span>
+        <span class="tag">GPTs</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">AI编程 <span class="hot-badge">🔥 2026最热</span></div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="AI编程IDE" data-body="深度集成AI代码生成、补全、调试能力的智能开发环境和编程Agent。当前全球格局三足鼎立：<strong>Cursor</strong>（美国，注册用户100万+，ARR超5亿美元，IDE型，生态最成熟）、<strong>Claude Code</strong>（Anthropic，CLI型编程Agent，2026.5自愈升级，Git Workflow隔离）、<strong>OpenAI Codex</strong>（OpenAI，CLI型，代码审查最严谨）。国内代表：<strong>通义灵码3.0</strong>（阿里云，SWE-bench 78.8%，行业渗透率超78%）。AI编程正从&ldquo;代码补全&rdquo;进化为&ldquo;AI软件工程师&rdquo;。" data-cat="AI编程" data-source="各公司官方/行业分析">AI编程 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l5-ide')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="Claude Code" data-body="Anthropic推出的命令行AI编程Agent，2026年5月28日发布重大更新引入&ldquo;自愈&rdquo;功能。在终端中运行，专注理解需求并自主执行编程任务。核心优势：Git Worktree变更隔离干净、执行速度快、轻量灵活。搭载Opus 4.6/4.8模型，支持Chrome扩展进行端到端测试。与Cursor组合使用是当前开发者的成熟首选方案之一。" data-cat="AI编程Agent" data-source="Anthropic官方">Claude Code</span>
+        <span class="tag has-tip" data-term="OpenAI Codex" data-body="OpenAI推出的AI编程Agent/CLI工具，搭载GPT-5.3/5.4模型。以代码修改审查严谨细致著称，UI体验优秀，被认为是编程Agent的&ldquo;UI巅峰&rdquo;。2026年开源Codex CLI，支持多人协作出价和高级审查工作流。适合追求代码质量和OpenAI生态的开发者。" data-cat="AI编程Agent" data-source="OpenAI官方">OpenAI Codex</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">多Agent协作 <span class="update-badge">2026前沿</span></div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="Multi-Agent（多智能体协作）" data-body="多个专业化的AI Agent组成团队协同工作的模式。就像一个公司里有采购员、会计、销售，每个Agent擅长不同领域，通过协议互相沟通协作完成复杂任务。2026年，多Agent协作已从实验性方向进入生产就绪阶段——微软Copilot Studio于2026年4月正式GA多Agent编排，CrewAI等框架支持数十个专业Agent像企业部门一样分工协同。A2A协议v1.0发布（2026年4月）为跨厂商Agent互操作提供了标准化基础。" data-cat="Agent架构" data-source="微软/CrewAI/A2A官方">Multi-Agent协同</span>
+        <span class="tag">Agent编排</span>
+        <span class="tag">Agent市场</span>
+        <span class="tag">Agent评估</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L5 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国先发</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>MCP协议</strong>由Anthropic发起，2025年12月移交Linux基金会AAIF共同治理，已成行业事实标准（1.2万+ Server，80%财富500强采用）。<strong>AI编程Agent三足鼎立</strong>：Claude Code（2026.5自愈升级）、OpenAI Codex（开源CLI）、Cursor（100万+用户，ARR超5亿）。<strong>OpenAI Operator</strong>（浏览器Agent）、Salesforce <strong>Agentforce</strong>（企业Agent平台）商业落地领先。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国并跑</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>Dify</strong>开源Agent平台全球Star数前三，商业化势头强劲；<strong>百度文心智能体</strong>在政务、企业场景落地迅速；<strong>扣子Coze</strong>在C端Agent场景领先。中国在Agent开发工具侧（Dify等）已具全球竞争力，在基础协议侧（MCP/A2A）跟随美国制定的标准。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ============================================================ -->
+<!--  板块三：应用生态                                              -->
+<!-- ============================================================ -->
+<div class="section-divider application" id="sec-app-divider">
+  <div class="section-divider-inner">
+    <div class="sd-bg" style="background-image:url('img_application.png')"></div>
+    <div class="sd-overlay"></div>
+    <div class="sd-content">
+      <div class="sd-icon">🌐</div>
+      <div class="sd-text">
+        <h2>板块三：应用生态</h2>
+        <p>AI价值落地的核心环节 · 将智能能力与行业需求深度融合，创造真实经济价值</p>
+      </div>
+      <div class="sd-layers">
+        <span class="sd-layer-tag">L6 行业智能与内容生成</span>
+        <span class="sd-layer-tag">L7 具身智能与物理世界</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== L6: 行业智能与内容生成 ===== -->
+<div class="layer-card sec-app collapsed" id="layer6">
+  <div class="layer-header" onclick="toggleLayer('layer6')">
+    <div class="layer-num">6</div>
+    <div class="layer-title-block">
+      <div class="layer-name">行业智能与内容生成</div>
+      <div class="layer-tagline">AI价值落地的核心环节 · 模型能力与行业需求深度结合，实现商业变现</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">所有上游的芯片、模型、Agent最终都要在这一层创造真实价值。2026年中国AI应用Web端月访问量突破9亿，日活同比暴涨223%，日均Token调用量突破140万亿——中国已是全球AI应用活跃度最高的国家。AI正从"聊天"走向"做事"：<strong>AI效率办公</strong>Web端用户活跃份额超七成，<strong>AI创作</strong>APP端日活年增449%，<strong>AI智能助手</strong>用户留存最高。全球AI应用市场规模预计2026年突破5000亿美元（IDC预测）。</div>
+    <div class="section-row">
+      <div class="section-label">AI应用新范式 <span class="update-badge">2026趋势</span></div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="AI效率办公" data-body="AI深度嵌入日常工作流，成为离不开的工具。2026年中国AI效率办公Web端用户活跃份额超七成，是所有AI应用中占比最高的赛道。代表产品：微软Copilot、钉钉AI、飞书AI、腾讯文档AI。83%中国企业将AI作为协同办公选型核心考量。" data-cat="AI应用" data-source="量子位报告">AI效率办公</span>
+        <span class="tag has-tip" data-term="AI创作" data-body="AI生成文字、图片、视频、音乐等内容，正在重塑创作行业。2026年APP端日活年增449%，是增长最快的AI赛道。代表产品：字节Seedance 2.0、Midjourney、字节Seedream 5.0。广告、影视、游戏公司都在用AI大幅降低制作成本。" data-cat="AI应用" data-source="量子位报告">AI创作</span>
+        <span class="tag has-tip" data-term="AI智能助手" data-body="通用对话与问答型AI，用户留存率最高的AI应用类型。代表产品：ChatGPT、豆包、DeepSeek、Kimi。2026年AI助手正从回答问题向执行任务进化——Kimi K2.6推出Deep Research，20天收入超2025年全年。" data-cat="AI应用" data-source="量子位报告">AI智能助手</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">行业垂直AI</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="医疗AI" data-body="AI辅助诊断、新药研发、医学影像分析。全球：谷歌DeepMind（AlphaFold）、Med-PaLM 3（USMLE 91%）。国内：数坤科技（19张NMPA三类证）、推想科技。中国医学影像AI审批数量全球第一（超200个三类证），是医疗AI监管最成熟的市场。" data-cat="行业应用" data-source="国家药监局/Google DeepMind">医疗AI <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l6-medical')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="教育AI" data-body="AI个性化辅导、智能批改、自适应学习。全球：Khan Academy Khanmigo（150万用户，130+学区，学习效率提升30%+）。国内：科大讯飞AI学习机（6000元+价格带近垄断，累计用户超1000万）。AI教育正从在线课程走向一对一AI导师。" data-cat="行业应用" data-source="Khan Academy/科大讯飞">教育AI <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l6-edu')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="金融AI" data-body="AI用于智能风控、量化交易、智能客服、反欺诈。中国金融AI渗透率已超60%，为所有行业中最高。全球：摩根大通LLM Suite、彭博BloombergGPT。国内：蚂蚁集团AI风控、度小满金融大模型。金融行业数据质量高、付费意愿强，是AI商业化最成熟的垂直领域。" data-cat="行业应用" data-source="IDC/各公司官方">金融AI</span>
+        <span class="tag has-tip" data-term="工业AI" data-body="AI用于制造业质量检测、预测性维护、工艺优化。全球代表：西门子、霍尼韦尔。国内：海尔、三一重工、中控技术。中国制造业规模全球第一，工业AI应用场景最丰富。" data-cat="行业应用" data-source="西门子/三一重工">工业AI</span>
+        <span class="tag has-tip" data-term="政务AI" data-body="AI赋能数字政府，包括智能审批、舆情监测、城市大脑等。中国政务AI和政企数字化落地速度全球最快，数十个城市已建立AI政务平台。北京、深圳、杭州等地已实现数百项政务事项AI辅助办理，政务大模型部署数量全球领先。" data-cat="行业应用" data-source="各地政务公开信息">政务AI</span>
+        <span class="tag has-tip" data-term="法律AI" data-body="AI辅助合同审查、法律文书生成、判例检索。2026年法律AI成为B端垂直高价值赛道之一。全球代表：Harvey AI（红杉投资估值超30亿美元）、CoCounsel。国内：幂律智能、华宇元典在合同审查和司法辅助领域领先。" data-cat="行业应用" data-source="行业报告">法律AI</span>
+        <span class="tag has-tip" data-term="营销AI" data-body="AI生成营销文案、投放策略优化、用户画像分析。全球代表：Salesforce Einstein、Adobe Sensei。国内：阿里妈妈、百度营销AI在电商广告和搜索营销领域应用最深，AI生成广告素材已成为电商大促标配。" data-cat="行业应用" data-source="各公司官方">营销AI</span>
+        <span class="tag has-tip" data-term="安防AI" data-body="AI视频监控、人脸识别、异常行为检测。海康威视、大华股份是全球安防AI龙头，产品覆盖100+国家。中国在安防AI的部署规模和算法精度上全球领先，天网工程和雪亮工程为全球最大规模的AI安防应用场景。" data-cat="行业应用" data-source="海康威视/大华年报">安防AI</span>
+        <span class="tag has-tip" data-term="AI制药" data-body="AI加速药物发现，大幅缩短靶点筛选和分子设计周期。全球代表：Insilico Medicine（AI药物Rentosertib推进III期临床）、Recursion。国内：英矽智能（10个分子获批临床）、晶泰科技（59.9亿美元订单）。AI制药有望将新药研发周期从10-15年缩短至3-5年。" data-cat="行业应用" data-source="Insilico/晶泰科技官方">AI制药</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L6 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content">微软Copilot（1500万付费用户）是全球最大AI办公产品，Adobe Firefly深度集成Creative Cloud（3000万+付费订户）。<strong>AI编程</strong>：Cursor/Claude Code/Codex三足鼎立。<strong>医疗AI</strong>：Google Med-PaLM 3、DeepMind AlphaFold引领前沿。Salesforce Agentforce在CRM+销售Agent领域领先。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn-lead">🇨🇳 中国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>AI应用全球最活跃</strong>：Web端月访问9亿，日活同比涨223%。<strong>AI创作</strong>：字节Seedance 2.0视频生成AA评分全球第一，阿里HappyHorse无音频评分全球第一。<strong>数字人</strong>：硅基智能、商汤全球市占率领先。安防AI：海康威视、大华覆盖100+国家。医疗AI审批数量全球第一（超200个三类证）。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国特色</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content">政务AI和政企数字化落地速度全球最快，国内数十个城市已建立"城市大脑"或AI政务平台。<strong>医疗AI审批数量全球第一</strong>（超200个三类AI医疗器械证）。工业AI受益于制造业规模效应，应用场景最丰富。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layer-connector"></div>
+
+<!-- ===== L7: 具身智能与物理世界 ===== -->
+<div class="layer-card sec-app collapsed" id="layer7">
+  <div class="layer-header" onclick="toggleLayer('layer7')">
+    <div class="layer-num">7</div>
+    <div class="layer-title-block">
+      <div class="layer-name">具身智能与物理世界</div>
+      <div class="layer-tagline">AI从数字走向物理的桥梁 · 让AI拥有"身体"，改变物理世界，实现人机共存</div>
+    </div>
+    <div class="layer-toggle">▾</div>
+  </div>
+  <div class="layer-body">
+    <div class="summary-text">AI的终极目的不是在屏幕上回答问题，而是改变物理世界——让汽车自动驾驶、让机器人走进工厂和家庭、让每一台设备都具备智能感知和决策能力。2025-2026年，具身智能（Embodied AI）成为最前沿的研究方向，将大模型的"大脑"装进机器人的"身体"。全球人形机器人市场预计2030年达数百亿美元，2035年有望突破千亿美元（高盛预测）。</div>
+    <div class="section-row">
+      <div class="section-label">具身智能 <span class="update-badge">2026前沿</span></div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="具身智能（Embodied AI）" data-body="让AI拥有物理&ldquo;身体&rdquo;、能感知和操控真实世界的AI研究方向。传统大模型只在数字世界里&ldquo;思考&rdquo;，具身智能让AI能&ldquo;看&rdquo;&ldquo;摸&rdquo;&ldquo;动&rdquo;——就像给AI装上了眼睛、手和脚。是机器人、自动驾驶的底层技术范式。2025-2026年被视为具身智能的爆发起点，英伟达GROOT机器人基础模型、谷歌RT-2是代表性突破。" data-cat="前沿方向" data-source="英伟达/谷歌官方资料">具身智能</span>
+        <span class="tag">具身大模型 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l7-embodied')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag">灵巧手 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l7-hand')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="世界模型" data-body="让AI建立对物理世界的内在理解——能&ldquo;想象&rdquo;不同动作的后果，而非靠试错学习。特斯拉FSD（完全自动驾驶）和机器人Optimus都依赖世界模型；谷歌DeepMind的Genie 2是目前最受关注的通用基础世界模型之一。" data-cat="前沿技术" data-source="特斯拉/谷歌DeepMind官方资料">世界模型</span>
+        <span class="tag">端到端自动驾驶</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">人形机器人</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="人形机器人" data-body="模仿人类形态和运动能力的双足机器人，是AI从数字世界走向物理世界的终极载体。全球竞争格局：美国以特斯拉Optimus（千台工厂部署，目标价<2万美元）、Figure AI（估值390亿美元）为代表；中国以宇树科技G1（售价1.6万美元全球性价比最高）、智元机器人（万台级交付）为代表。高盛预计2030年全球人形机器人市场达数百亿美元。" data-cat="人形机器人" data-source="各公司官方/高盛">通用人形机器人 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l7-humanoid')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="特斯拉Optimus" data-body="特斯拉人形机器人，2026年夏季启动Optimus Gen 3正式生产（173cm/57kg，28+自由度，20kg负载）。2026年1月已有超1000台在弗里蒙特工厂运行，目标售价低于2万美元。马斯克规划弗里蒙特工厂年产100万台。" data-cat="人形机器人" data-source="特斯拉官方资料">特斯拉Optimus</span>
+        <span class="tag has-tip" data-term="Figure AI" data-body="美国人形机器人独角兽，已获得OpenAI、微软、英伟达联合投资，估值达390亿美元。Figure 02在宝马工厂完成11个月商业部署，参与生产超3万辆汽车，是商业落地进展最快的人形机器人公司之一。" data-cat="人形机器人" data-source="Figure AI官方">Figure AI</span>
+        <span class="tag has-tip" data-term="宇树科技" data-body="中国人形机器人龙头企业（杭州），单款人形机器人累计下线约11000台（截至2026年5月），H1跑出10m/s全球最快奔跑纪录。G1售价1.6万美元为全球性价比标杆。2026年6月科创板IPO过会，冲刺人形机器人第一股。" data-cat="人形机器人" data-source="宇树科技官网">宇树科技</span>
+        <span class="tag has-tip" data-term="傅利叶智能" data-body="上海人形机器人公司，产品GR-1/GR-2已商业化销售，主攻医疗康复和工业场景，是国内首批实现人形机器人百台级出货的企业之一。" data-cat="人形机器人" data-source="傅利叶智能官方">傅利叶智能</span>
+        <span class="tag has-tip" data-term="波士顿动力" data-body="全球运动控制技术标杆企业（美国），CES 2026发布量产版全电动Atlas，56个自由度，搭载NVIDIA GR00T和Google DeepMind AI，正式从研究原型转向商业化。" data-cat="人形机器人" data-source="波士顿动力官方">波士顿动力（美）</span>
+        <span class="tag has-tip" data-term="智元机器人" data-body="国内头部人形机器人企业，已发布GO-1通用操作模型，与宇树联合中标中国移动1.24亿元项目。2026年实现万台级交付，发布万源具身大模型，是国内出货量最大的人形机器人公司之一。" data-cat="人形机器人" data-source="智元机器人官方">智元机器人</span>
+        <span class="tag">开普勒机器人</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">四足与特种机器人</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="四足机器人" data-body="模仿四足动物运动的机器人，广泛用于工业巡检、安防、勘探等场景。全球代表：波士顿动力Spot（工业巡检标杆，售价约7.5万美元）。国内代表：宇树科技B2（6m/s速度、40kg负载、5h续航全面超越Spot，售价仅2-3万美元）。中国四足机器人性价比领先全球。" data-cat="机器人" data-source="各公司官方">四足机器人 <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l7-quadruped')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag">巡检机器人</span>
+        <span class="tag">配送机器人</span>
+        <span class="tag">无人机</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">自动驾驶</div>
+      <div class="tags-wrap">
+        <span class="tag has-tip" data-term="自动驾驶L4+" data-body="无需人类干预的完全自动驾驶技术。全球代表：Waymo（美国，累计全无人2亿英里、2000万次行程）。国内代表：萝卜快跑（累计3.3亿公里覆盖27城）、文远知行和小马智行（均纳斯达克上市）。2026年被称为自动驾驶商业化元年，中美均已实现无安全员商业运营。" data-cat="自动驾驶" data-source="各公司官方">自动驾驶L4+ <span class="duel-trigger" onclick="event.stopPropagation();openDuel('duel-l6-auto')"><span class="duel-trigger-icon">◆</span> 全球对标</span></span>
+        <span class="tag has-tip" data-term="Waymo（谷歌）" data-body="全球商业化程度最高的自动驾驶公司，在旧金山/凤凰城/洛杉矶/奥斯汀运营超2500辆无安全员Robotaxi，累计全无人行驶超2亿英里、2000万次行程。2026年2月完成160亿美元融资，估值达1260亿美元。" data-cat="自动驾驶" data-source="Waymo官方">Waymo（谷歌）</span>
+        <span class="tag has-tip" data-term="文远知行" data-body="中国自动驾驶四小龙之一（广州），纳斯达克+港股双重上市，首家美股上市的中国自动驾驶公司。已获7国国际运营牌照，2026年联合Uber在迪拜启动纯无人Robotaxi运营。" data-cat="自动驾驶" data-source="文远知行官方">文远知行</span>
+        <span class="tag has-tip" data-term="小马智行" data-body="中国自动驾驶头部企业，纳斯达克+港股双重上市。在北京、广州获首批全无人商业化运营许可，获丰田、一汽集团等战略投资。" data-cat="自动驾驶" data-source="小马智行官方">小马智行</span>
+        <span class="tag has-tip" data-term="特斯拉FSD" data-body="特斯拉完全自动驾驶系统，端到端AI架构。截至2026年5月FSD累计行驶突破100亿英里，数据规模远超竞争对手。2026年1月在奥斯汀推出无安全员Robotaxi商业服务。" data-cat="自动驾驶" data-source="特斯拉AI官方">特斯拉FSD</span>
+        <span class="tag has-tip" data-term="华为ADS 4.0" data-body="采用WEWA架构四版本体系，ADS Ultra旗舰版支持高速L3商用。是目前国内乘用车领域推广最广的高阶智驾系统，2027年目标城区L4自动驾驶。" data-cat="自动驾驶" data-source="华为官方">华为ADS 4.0</span>
+        <span class="tag">Mobileye（英特尔）</span>
+      </div>
+    </div>
+    <div class="section-row">
+      <div class="section-label">智能终端</div>
+      <div class="tags-wrap">
+        <span class="tag">AI手机</span>
+        <span class="tag">AI PC</span>
+        <span class="tag">AI眼镜</span>
+        <span class="tag">智能家居</span>
+        <span class="tag">智能汽车</span>
+        <span class="tag has-tip" data-term="边缘设备/IoT（物联网）" data-body="把AI计算部署到&ldquo;现场设备&rdquo;而非云端。IoT指联网的传感器、摄像头、工业设备等。边缘AI让设备本地做智能决策——工厂质检用边缘AI毫秒级完成，延迟极低，隐私数据不出厂区。5G让边缘AI+IoT组合更实用。国内海康威视、旷视科技在边缘AI摄像头领域全球领先。" data-cat="终端设备" data-source="行业通用定义">边缘设备/IoT</span>
+      </div>
+    </div>
+    <!-- 竞争格局 L7 -->
+    <div class="competition-panel">
+      <div class="competition-title">全球竞争格局</div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag us">🇺🇸 美国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot filled" style="color:var(--us-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>Waymo</strong>是美国最大规模商业运营无人Robotaxi企业；<strong>Figure AI+OpenAI</strong>代表人形机器人前沿水准（估值390亿美元）；<strong>特斯拉</strong>数据飞轮优势明显，FSD累计行驶突破100亿英里。波士顿动力CES 2026发布量产版电动Atlas，正式转向商业化。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn">🇨🇳 中国追赶</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-text)"></span><span class="comp-strength-dot empty"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>文远知行、小马智行</strong>均已在纳斯达克上市并实现商业化，文远知行2026年迪拜纯无人运营；<strong>萝卜快跑</strong>累计3.3亿公里覆盖27城，周订单峰值35万，已实现单城盈利；<strong>华为ADS 4.0</strong>在乘用车领域推广最广。国内自动驾驶政策开放度全球最高，多城市已允许无安全员商业运营。</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-header">
+            <span class="comp-flag cn-lead">🇨🇳 中国领先</span>
+            <span class="comp-strength" title="综合竞争力"><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot filled" style="color:var(--cn-lead-text)"></span><span class="comp-strength-dot empty"></span></span>
+          </div>
+          <div class="comp-content"><strong>人形机器人双雄</strong>：宇树科技G1售价1.6万美元，是特斯拉Optimus目标售价的1/2以下；智元机器人万台级交付领跑国内。<strong>工业机器人</strong>：埃斯顿、汇川技术等国产品牌2025年国内市占率超50%，首次超过日本发那科等外资品牌。中国是全球机器人最大单一市场，规模效应推动国产性价比持续提升。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ===== FOOTER ===== -->
+<div class="page-footer">
+  <p><strong>人工智能完整产业链全景图</strong> · 三大板块 · 七层产业链 · 40+术语解释 · 全球竞争格局分析 · 数据更新至2026年5月</p>
+  <p style="margin-top:8px;">鼠标悬停带 <strong>?</strong> 标记的术语可查看通俗解释及数据来源 · 内容仅供参考，欢迎指正</p>
+</div>
+
+<script>
+  /* ===== Tooltip System ===== */
+  const tooltip = document.getElementById('globalTooltip');
+  const ttTerm = document.getElementById('ttTerm');
+  const ttBody = document.getElementById('ttBody');
+  const ttCat = document.getElementById('ttCat');
+  const ttSource = document.getElementById('ttSource');
+  let activeEl = null;
+
+  function showTip(el, e) {
+    const term = el.dataset.term;
+    const body = el.dataset.body;
+    const cat = el.dataset.cat || '';
+    const source = el.dataset.source || '';
+    if (!term) return;
+    ttTerm.textContent = term;
+    ttBody.innerHTML = body;
+    ttCat.textContent = cat;
+    ttCat.style.display = cat ? 'inline-block' : 'none';
+    ttSource.textContent = source ? '来源：' + source : '';
+    ttSource.style.display = source ? 'block' : 'none';
+    positionTip(e);
+    tooltip.classList.add('visible');
+    activeEl = el;
+  }
+
+  function positionTip(e) {
+    const tw = 420;
+    const th = tooltip.offsetHeight || 200;
+    let x = e.clientX + 16;
+    let y = e.clientY + 16;
+    if (x + tw > window.innerWidth - 20) x = e.clientX - tw - 12;
+    if (y + th > window.innerHeight - 20) y = e.clientY - th - 12;
+    tooltip.style.left = Math.max(8, x) + 'px';
+    tooltip.style.top = Math.max(8, y) + 'px';
+  }
+
+  document.querySelectorAll('.has-tip').forEach(el => {
+    el.addEventListener('mouseenter', e => showTip(el, e));
+    el.addEventListener('mouseleave', () => { tooltip.classList.remove('visible'); activeEl = null; });
+    el.addEventListener('mousemove', e => { if (activeEl === el) positionTip(e); });
+  });
+
+  /* ===== Toggle Layers ===== */
+  function toggleLayer(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  /* ===== Scroll-in Animation ===== */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.layer-card, .section-divider').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.06}s, transform 0.6s ease ${i * 0.06}s, border-color 0.3s, box-shadow 0.4s`;
+    observer.observe(el);
+  });
+
+  /* ===== Count-Up Animation for Hero Stats ===== */
+  function animateCountUp() {
+    const nums = document.querySelectorAll('.hero-stat .num[data-target]');
+    nums.forEach(num => {
+      const target = parseInt(num.dataset.target);
+      const suffix = num.textContent.includes('+') ? '+' : '';
+      const duration = 1500;
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const current = Math.round(eased * target);
+        num.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    });
+  }
+
+  const heroObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCountUp();
+      heroObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  heroObserver.observe(document.getElementById('heroSection'));
+
+  /* ===== Sticky Nav Visibility & Active State ===== */
+  const stickyNav = document.getElementById('stickyNav');
+  const navDots = stickyNav.querySelectorAll('.nav-dot');
+
+  // Show/hide nav
+  function updateNavVisibility() {
+    const heroBottom = document.getElementById('heroSection').getBoundingClientRect().bottom;
+    if (heroBottom < 0) {
+      stickyNav.classList.add('visible');
+    } else {
+      stickyNav.classList.remove('visible');
+    }
+  }
+
+  // Highlight active dot
+  function updateActiveDot() {
+    const layers = document.querySelectorAll('.layer-card');
+    const scrollMid = window.innerHeight * 0.3;
+    let closest = null;
+    let closestDist = Infinity;
+
+    // Also check dividers
+    const dividers = [
+      { el: document.getElementById('sec-compute-divider'), dot: stickyNav.querySelector('.nav-dot.s1') },
+      { el: document.getElementById('sec-intel-divider'), dot: stickyNav.querySelector('.nav-dot.s2') },
+      { el: document.getElementById('sec-app-divider'), dot: stickyNav.querySelector('.nav-dot.s3') },
+    ];
+
+    layers.forEach(layer => {
+      const rect = layer.getBoundingClientRect();
+      const dist = Math.abs(rect.top - scrollMid);
+      if (dist < closestDist && rect.top < window.innerHeight) {
+        closestDist = dist;
+        closest = layer;
+      }
+    });
+
+    navDots.forEach(dot => dot.classList.remove('active'));
+    if (closest) {
+      const dot = stickyNav.querySelector(`.nav-dot[href="#${closest.id}"]`);
+      if (dot) dot.classList.add('active');
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    updateNavVisibility();
+    updateActiveDot();
+  });
+
+  // Smooth scroll for nav dots
+  navDots.forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(dot.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  /* ===== Particle Background ===== */
+  (function() {
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.2 + 0.4, a: Math.random() * 0.2 + 0.06
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96,165,250,${p.a})`;
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(96,165,250,${0.04 * (1 - dist / 140)})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ═══════════════════════════════════════
+     双雄对决 — Duel Modal System
+     ═══════════════════════════════════════ */
+  const duelData = [
+    // ═══ L3 算力设施 ═══
+    { id:"duel-l3-server", concept:"AI训练服务器", layer:"L3",
+      global:{name:"NVIDIA",country:"美国",product:"DGX GB300 NVL72 (Blackwell Ultra)",image:"img_l3_server_us.jpg",imageCaption:"英伟达GB300 NVL72服务器",desc_zh:"2026年量产的最强AI训练超算。单GPU FP16算力2.5PFLOPS，279GB HBM3E显存，NVLink 5代互联130TB/s，整机架72 GPU总算力180PFLOPS。"},
+      china:{name:"华为",product:"Atlas 900 A3 SuperPoD / 昇腾910C集群",city:"深圳",image:"img_l3_server_cn.png",imageCaption:"华为Atlas 900 A3 SuperPoD超节点服务器",desc_zh:"基于昇腾910C的Atlas 900超节点满配384卡，FP16总算力300PFLOPS，为当前全球算力最大超节点。2026年Q4将推出Atlas 950 SuperPoD(8192卡)。"},
+      metrics:[{label:"FP16算力",globalVal:"180 (NVL72机架)",chinaVal:"300 (384卡超节点)",unit:"PFLOPS"},{label:"显存总量",globalVal:"20 (72×279GB)",chinaVal:"22 (384×58GB)",unit:"TB"},{label:"整机功耗",globalVal:"100.8",chinaVal:"85",unit:"kW"},{label:"互联带宽",globalVal:"130 (NVLink 5)",chinaVal:"12.8 (HCCS)",unit:"TB/s"}]},
+    { id:"duel-l3-cooling", concept:"液冷散热技术", layer:"L3",
+      global:{name:"CoolIT Systems",country:"美国",product:"CHx1500 液冷CDU",image:"img_l3_cooling_us.png",imageCaption:"CoolIT Systems",desc_zh:"全球液冷散热技术领导者。CHx1500单台CDU散热1500kW，单机架占地可支持9台NVIDIA GB200 NVL72高密机架（机架功率密度120kW/台），冷却密度1516kW/m²为业界最高。已部署超75个国家，广泛用于全球AI/HPC数据中心。"},
+      china:{name:"曙光数创",product:"C8000 V3.0 相变浸没液冷",city:"北京",image:"img_l3_cooling_cn.jpg",imageCaption:"曙光数创液冷数据中心",desc_zh:"国内唯一实现浸没相变液冷大规模商业化部署的企业，温控设备出货量连续四年蝉联国内液冷市场榜首（市占率超50%）。C8000 V3.0为全球首个MW级相变浸没液冷方案，单机柜功率突破900kW，PUE低至1.04。2025年浸没液冷收入同比增长370.58%，在手订单充裕。"},
+      metrics:[{label:"单机架散热",globalVal:"167（CHx1500÷9机架）",chinaVal:"900+",unit:"kW"},{label:"PUE可达值",globalVal:"1.08",chinaVal:"1.04",unit:""},{label:"国内市占率",globalVal:"—",chinaVal:"超50%（连续四年榜首）",unit:""}]},
+    { id:"duel-l3-cloud", concept:"AI云服务", layer:"L3",
+      global:{name:"AWS",country:"美国",product:"AWS UltraClusters",image:"img_l3_cloud_us.webp",imageCaption:"亚马逊云服务AWS",desc_zh:"全球AI云服务龙头，37地域121可用区领先。Q3 2025单季AI云收入超200亿美元，UltraClusters支持万卡级GPU集群训练，生态成熟度最高。"},
+      china:{name:"阿里云",product:"阿里云灵骏集群",city:"杭州",image:"img_l3_cloud_cn.png",imageCaption:"阿里云云服务",desc_zh:"2025年中国AI云市场567亿元，阿里云份额38.1%居首，29地域92可用区，灵骏集群支持万卡级GPU分布式训练，覆盖全栈AI服务。"},
+      metrics:[{label:"AI云年营收",globalVal:"~800(AWS)",chinaVal:"~80(阿里云)",unit:"亿美元/年"},{label:"可用区数量",globalVal:"121",chinaVal:"92",unit:"个"},{label:"GPU集群规模",globalVal:"50+",chinaVal:"10+",unit:"万卡"}]},
+    // ═══ L4 大模型 ═══
+    { id:"duel-l4-llm", concept:"通用大语言模型", layer:"L4",
+      global:{name:"OpenAI",country:"美国",product:"GPT-5.5 (2026.4)",image:"img_l4_llm_us.jpg",imageCaption:"OpenAI GPT-5.5",desc_zh:"2026年4月发布的最新旗舰，SWE-bench Verified 88.7%登顶。支持1M token上下文，多模态推理能力。API输入$5/M token。"},
+      china:{name:"DeepSeek",product:"DeepSeek V4-Pro (2026.4)",city:"杭州",image:"img_l4_llm_cn.jpg",imageCaption:"DeepSeek-V4",desc_zh:"1.6T参数MoE开源模型，MMLU 90.1，1M上下文窗口，多项基准接近GPT-5.5水平。API输入价仅$0.435/M，约GPT-5.5的1/12（缓存命中时低至$0.0036/M），2026年5月31日后永久降至原价1/4，极致性价比推动全球开源生态。"},
+      metrics:[{label:"参数量",globalVal:"未公开",chinaVal:"1600",unit:"B"},{label:"上下文窗口",globalVal:"100万",chinaVal:"100万",unit:"tokens"},{label:"MMLU得分",globalVal:"~92",chinaVal:"90.1",unit:"分"},{label:"API输入价",globalVal:"5.0",chinaVal:"0.435",unit:"$/百万token"}]},
+    { id:"duel-l4-video", concept:"视频生成模型", layer:"L4",
+      global:{name:"Google",country:"美国",product:"Veo 3.1",image:"img_l4_video_us.webp",imageCaption:"Google Veo 3.1",desc_zh:"全球领先的AI视频生成模型。Artificial Analysis带音频评分1100 Elo，唯一支持48kHz同步对话（人物口型与语音精准同步）。支持3张参考图确保角色一致性，最高1080p/8秒单段，通过Gemini及YouTube Shorts平台分发。"},
+      china:{name:"字节跳动",product:"Seedance 2.0",city:"北京",image:"img_l4_video_cn.jpg",imageCaption:"字节跳动Seedance 2.0",desc_zh:"Artificial Analysis带音频评分1213 Elo，全球排名第一。支持9张参考图+3段视频+3段音频多模态输入，原生音画同步+8语种口型同步，导演级镜头控制。2026年2月发布，已登顶多项国际榜单。"},
+      metrics:[{label:"AA带音频Elo",globalVal:"1100",chinaVal:"1213",unit:"分"},{label:"最大分辨率",globalVal:"1080p",chinaVal:"720p",unit:""},{label:"最长单段时长",globalVal:"8",chinaVal:"15",unit:"秒"},{label:"多模态输入",globalVal:"文本+3张参考图",chinaVal:"文本+图片+视频+音频(9图+3视频+3音频)",unit:""}]},
+    { id:"duel-l4-code", concept:"代码生成模型", layer:"L4",
+      global:{name:"Anthropic",country:"美国",product:"Claude Opus 4.7 (2026.4)",image:null,desc_zh:"SWE-bench Verified 87.6%（GPT-5.5以88.7%居首），1M上下文窗口。引入自适应推理机制，在CursorBench得分70%，支持复杂多文件重构和全栈项目级代码生成。"},
+      china:{name:"DeepSeek",product:"DeepSeek V4 Pro Max",city:"杭州",image:null,desc_zh:"SWE-bench 80.6%，Codeforces 3206分，开源模型。100万tokens上下文，多项代码生成基准接近Claude Opus 4.7，API价格仅为1/5，为全球开发者性价比最优选择。"},
+      metrics:[{label:"SWE-bench Verified",globalVal:"87.6(Claude Opus 4.7)",chinaVal:"80.6(DeepSeek V4 Pro Max)",unit:"%"},{label:"支持语言数",globalVal:"200+",chinaVal:"100+",unit:"种"},{label:"上下文长度",globalVal:"100万",chinaVal:"100万",unit:"tokens"}]},
+    { id:"duel-l4-search", concept:"AI搜索引擎", layer:"L4",
+      global:{name:"Perplexity AI",country:"美国",product:"Perplexity Pro (2026)",image:"img_l4_search_us.png",imageCaption:"Perplexity AI",desc_zh:"全球AI搜索领跑者。月活约4500万，月查询数亿次。每次回答平均5.8条引用，用户点击率41%。估值200亿美元，为AI搜索赛道估值最高的独角兽。"},
+      china:{name:"秘塔科技",product:"秘塔AI搜索",city:"上海",image:"img_l4_search_cn.webp",imageCaption:"秘塔AI搜索",desc_zh:"月活突破1000万，主打无广告纯净搜索体验，在中文AI搜索市场保持领先。以深度推理和结构化回答见长。"},
+      metrics:[{label:"月活用户",globalVal:"~4500",chinaVal:"1000+",unit:"万"},{label:"响应速度",globalVal:"~1.5",chinaVal:"~2.0",unit:"秒"},{label:"引用准确率",globalVal:"~85",chinaVal:"~80",unit:"%"}]},
+    { id:"duel-l4-multimodal", concept:"多模态理解模型", layer:"L4",
+      global:{name:"Google DeepMind",country:"美国",product:"Gemini 3.1 Pro (2026.2)",image:"img_l4_multimodal_us.png",imageCaption:"Google Gemini 3.1 Pro",desc_zh:"原生多模态推理旗舰。支持文本/图片/音频/视频/代码5模态。MMMLU 92.6%业界最高，MMMU-Pro 80.5%。1M上下文，可推理30分钟视频。"},
+      china:{name:"字节跳动",product:"豆包Seed 2.0 Pro",city:"北京",image:"img_l4_multimodal_cn.jpg",imageCaption:"豆包Seed 2.0 Pro",desc_zh:"字节跳动旗舰多模态大模型，MMMU-Pro国产综合排名第一。依托海量C端用户生态，在日常对话、图像理解、多模态推理等场景表现均衡且商业落地规模最大。"},
+      metrics:[{label:"支持模态数",globalVal:"5（文+图+音+视+代码）",chinaVal:"3（文+图+视）",unit:"种"},{label:"MMMU-Pro得分",globalVal:"80.5",chinaVal:"~78（国产综合第一）",unit:"%"},{label:"视频理解能力",globalVal:"30分钟视频推理",chinaVal:"支持视频输入与理解",unit:""}]},
+    // ═══ L5 AI Agent ═══
+    { id:"duel-l5-enterprise", concept:"企业Agent平台", layer:"L5",
+      global:{name:"Microsoft",country:"美国",product:"Copilot Studio",image:"img_l5_enterprise_us.jpg",imageCaption:"Microsoft Copilot Studio",desc_zh:"全球最大企业Agent平台。2025年活跃用户2.18亿，23万+组织使用，深度集成Office 365/Microsoft 365生态。2026年4月多Agent编排正式GA，支持零代码创建复杂Agent工作流，为企业提供端到端AI自动化。"},
+      china:{name:"百度",product:"文心智能体平台",city:"北京",image:"img_l5_enterprise_cn.png",imageCaption:"百度文心智能体",desc_zh:"百度推出的AI Agent构建平台，深度集成文心大模型生态。在政务、企业服务等垂直场景落地迅速，支持零代码构建、多Agent协作与百度搜索生态联动，是国内企业级Agent平台的重要力量。"},
+      metrics:[{label:"月活用户",globalVal:"21800",chinaVal:"未公开",unit:"万"},{label:"企业客户数",globalVal:"29万+(Copilot Studio)",chinaVal:"数千家(文心智能体)",unit:"家"},{label:"插件/工具生态",globalVal:"1000+",chinaVal:"500+",unit:"个"}]},
+    { id:"duel-l5-ide", concept:"AI编程", layer:"L5",
+      global:{name:"Cursor",country:"美国",product:"Cursor AI",image:"img_l5_ide_us.png",imageCaption:"Cursor CLI",desc_zh:"全球最受欢迎的AI原生编程工具，注册用户100万+，ARR超5亿美元。完整兼容VS Code生态，支持多模型选择，多文件编辑与AI驱动开发工作流成熟。在Cursor/Claude Code/Codex三足鼎立格局中，Cursor凭借IDE生态优势占据最大市场份额。"},
+      china:{name:"阿里云",product:"通义灵码3.0",city:"杭州",image:"img_l5_ide_cn.webp",imageCaption:"阿里云通义灵码3.0",desc_zh:"阿里云推出的AI编程助手，SWE-bench 78.8%，深度集成阿里云生态。行业渗透率超78%，支持VS Code/JetBrains等主流IDE，在中国AI编程工具市场渗透率领先。"},
+      metrics:[{label:"月活用户",globalVal:"100+",chinaVal:"200+",unit:"万"},{label:"代码采纳率",globalVal:"88(Cursor)",chinaVal:"78(通义灵码)",unit:"%"},{label:"支持IDE数",globalVal:"10+",chinaVal:"5+",unit:"个"}]},
+    // ═══ L1 能源基础设施 ═══
+    { id:"duel-l1-nuclear", concept:"核电SMR", layer:"L1",
+      global:{name:"TerraPower",country:"美国",product:"Natrium钠冷快堆",image:"img_l1_nuclear_us.jpg",imageCaption:"TerraPower在美国费城南区新规划设施的概念图",desc_zh:"比尔·盖茨创立的核能公司，345MWe钠冷快堆Natrium集成熔盐储热可调峰至500MWe，获美国能源部20亿美元资助，目标2030年代初首座商运。"},
+      china:{name:"中核集团CNNC",product:"玲龙一号ACP100",city:"海南昌江",image:"img_l1_nuclear_cn.png",imageCaption:"中核集团陆上商用模式小型堆「玲龙一号」",desc_zh:"全球首座陆上商用模块化小堆，125MWe压水堆设计，采用固有安全+非能动安全技术，58个月建设周期，目标2026年上半年商运，设计寿命60年。"},
+      metrics:[{label:"单堆功率",globalVal:"345(可扩至500)",chinaVal:"125",unit:"MWe"},{label:"目标商运时间",globalVal:"2030年代初",chinaVal:"2026年上半年",unit:""},{label:"建设周期",globalVal:"~60个月(首堆预估)",chinaVal:"58个月",unit:"月"},{label:"技术路线",globalVal:"钠冷快堆+熔盐储热",chinaVal:"压水堆(固有安全)",unit:""}]},
+    { id:"duel-l1-storage", concept:"电网级储能", layer:"L1",
+      global:{name:"Tesla",country:"美国",product:"Megapack 3",image:"img_l1_storage_us.png",imageCaption:"特斯拉Megablock固定式储能电池系统",desc_zh:"Tesla Megapack 3单体5MWh，Megablock平台20MWh，往返效率91%。德州Lathrop工厂2026年底投产年产能50GWh。是全球知名度最高的电网级储能品牌。"},
+      china:{name:"宁德时代CATL",product:"TENER Stack",city:"宁德",image:"img_l1_storage_cn.jpg",imageCaption:"宁德时代TENER Stack储能电池系统",desc_zh:"全球储能电池龙头，2025年储能电池销量121GWh，全球市占率36.5%连续4年居首。TENER Stack单体9MWh，五年零衰减，是全球单机容量最大的储能系统之一。"},
+      metrics:[{label:"单机容量",globalVal:"5",chinaVal:"9",unit:"MWh"},{label:"往返效率",globalVal:"91",chinaVal:"95",unit:"%"},{label:"年出货规模",globalVal:"~50(规划产能)",chinaVal:"121",unit:"GWh"},{label:"全球市占率",globalVal:"~15",chinaVal:"36.5",unit:"%"}]},
+    { id:"duel-l1-uhv", concept:"特高压输电", layer:"L1",
+      global:{name:"Siemens Energy",country:"德国",product:"HVDC Classic / HVDC PLUS",image:"img_l1_uhv_us.jpg",imageCaption:"西门子能源与国家电网合作在青藏高原进行换流变压器安装",desc_zh:"全球高压直流输电技术领导者，累计85个HVDC项目遍布25国，覆盖背靠背至多端柔性直流全场景。拥有昌吉-古泉±1100kV等世界级输电工程业绩。"},
+      china:{name:"国家电网",product:"±1100kV UHVDC",city:"北京",image:"img_l1_uhv_cn.jpg",imageCaption:"国家电网张北-胜利特高压交流工程投运",desc_zh:"运营全球最大特高压网络，累计46项工程。昌吉-古泉±1100kV为世界电压最高、容量最大、距离最远特高压工程，年输电660亿kWh，输电距离3324km。"},
+      metrics:[{label:"最高电压等级",globalVal:"±1100",chinaVal:"±1100",unit:"kV"},{label:"最长输电距离",globalVal:"3293",chinaVal:"3324",unit:"km"},{label:"最大输电容量",globalVal:"12",chinaVal:"12",unit:"GW"},{label:"累计投运工程",globalVal:"85",chinaVal:"46",unit:"项"}]},
+    // ═══ L2 芯片半导体 ═══
+    { id:"duel-l2-photoresist", concept:"光刻胶", layer:"L2",
+      global:{name:"JSR株式会社",country:"日本",product:"ArF/EUV系列光刻胶",image:"img_l2_photoresist_us.png",imageCaption:"JSR株式会社",desc_zh:"全球光刻胶市场份额第一（EUV约40%份额），产品覆盖KrF/ArF/EUV全系列，支持3nm及以下先进制程，主要供应台积电、三星、英特尔等头部晶圆厂。"},
+      china:{name:"南大光电",product:"ArF浸没式光刻胶",city:"苏州",image:"img_l2_photoresist_cn.png",imageCaption:"江苏南大光电材料股份有限公司",desc_zh:"国内首家实现ArF光刻胶量产并通过头部晶圆厂验证的企业，2025年产能达50吨/年，28nm制程验证良率99.7%，已向中芯国际14nm工艺供货。"},
+      metrics:[{label:"最高支持制程节点",globalVal:"≤3",chinaVal:"28",unit:"nm"},{label:"金属杂质纯度",globalVal:"≤0.1",chinaVal:"≤5",unit:"ppb"},{label:"国产替代率",globalVal:"~95(全球市占率)",chinaVal:"~5",unit:"%"}]},
+    { id:"duel-l2-photomask", concept:"掩膜版", layer:"L2",
+      global:{name:"DNP大日本印刷",country:"日本",product:"EUV纳米光掩膜版",image:"img_l2_mask_us.jpg",imageCaption:"DNP大日本印刷3nm级光掩膜产品",desc_zh:"全球掩膜版技术领导者，2024年成功开发1nm线宽光掩膜版，EUV掩膜版图形误差控制<0.5nm，支持3nm及以下GAA工艺节点。"},
+      china:{name:"清溢光电",product:"半导体掩膜版(180nm-28nm)",city:"深圳",image:"img_l2_mask_cn.jpg",imageCaption:"深圳清溢光电光掩膜产品",desc_zh:"国内半导体掩膜版领先企业，已实现180nm制程规模化量产，150nm小批量量产，稳步推进130nm-40nm PSM/OPC工艺，启动28nm规划。"},
+      metrics:[{label:"最小线宽",globalVal:"≤1.4",chinaVal:"130",unit:"nm"},{label:"基板尺寸",globalVal:"6025",chinaVal:"6025",unit:"英寸规格"},{label:"图形误差",globalVal:"<0.5",chinaVal:"<50",unit:"nm"}]},
+    { id:"duel-l2-litho", concept:"光刻机", layer:"L2",
+      global:{name:"ASML",country:"荷兰",product:"TWINSCAN EXE:5200B (High NA EUV)",image:"img_l2_litho_us.jpg",imageCaption:"荷兰ASML顶级光刻机EXE5200B",desc_zh:"全球唯一EUV光刻机供应商，EXE:5200B为第二代High NA EUV，2025年完成验收测试，为2nm及以下制程核心量产设备，单台售价超3亿美元。"},
+      china:{name:"上海微电子SMEE",product:"SSX600系列ArF光刻机",city:"上海",image:"img_l2_litho_cn.webp",imageCaption:"SMEE上海微电子设计的光刻机",desc_zh:"国内唯一前道光刻机整机制造商，SSX600系列批量生产90nm工艺芯片，SSA/800-10W单次曝光38-41nm，多重曝光可支撑14nm先进制程。"},
+      metrics:[{label:"分辨率",globalVal:"8",chinaVal:"90",unit:"nm"},{label:"产能(吞吐量)",globalVal:"175",chinaVal:"~100",unit:"wph"},{label:"套刻精度",globalVal:"0.7",chinaVal:"≤15",unit:"nm"},{label:"数值孔径(NA)",globalVal:"0.55",chinaVal:"~0.75",unit:""}]},
+    { id:"duel-l2-gpu", concept:"GPU/AI训练芯片", layer:"L2",
+      global:{name:"NVIDIA",country:"美国",product:"B300 Blackwell Ultra (2026.1出货)",image:"img_l2_gpu_us.jpg",imageCaption:"英伟达DGX B300 GPU服务器",desc_zh:"2026年1月出货的最强单GPU，288GB HBM3e，FP8算力7000 TFLOPS，面向万亿参数大模型训练推理，单卡功耗1400W，TSMC 4NP工艺。"},
+      china:{name:"华为",product:"昇腾910C (Ascend 910C)",city:"深圳",image:"img_l2_gpu_cn.png",imageCaption:"华为Atlas 350加速卡产品，集成昇腾950PR芯片",desc_zh:"采用双910B Chiplet合封设计，FP16算力800 TFLOPS，集成自研达芬奇架构，530亿晶体管，SMIC N+2(7nm)工艺，适配CloudMatrix 384超节点集群。"},
+      metrics:[{label:"FP16算力",globalVal:"3500",chinaVal:"800",unit:"TFLOPS"},{label:"显存带宽",globalVal:"12000",chinaVal:"3200",unit:"GB/s"},{label:"TDP功耗",globalVal:"1400",chinaVal:"310",unit:"W"},{label:"制程节点",globalVal:"4NP(4nm)",chinaVal:"N+2(7nm)",unit:""}]},
+    { id:"duel-l2-hbm", concept:"HBM高带宽内存", layer:"L2",
+      global:{name:"SK海力士",country:"韩国",product:"HBM4 16Hi (2025.9发布)",image:"img_l2_hbm_us.jpg",imageCaption:"SK海力士12层HBM4内存产品",desc_zh:"2025年9月全球首发HBM4，采用Advanced MR-MUF封装，16层堆叠，I/O扩展至2K，能效提升40%+，占据全球HBM市场约62%份额。"},
+      china:{name:"长鑫存储CXMT",product:"HBM3 G4工艺",city:"合肥",image:"img_l2_hbm_cn.png",imageCaption:"长鑫存储研发国产HBM3内存",desc_zh:"2024年启动HBM2生产，2025年向华为交付HBM3样品，基于16nm G4存储工艺8层堆叠，规划2026年量产、2027年HBM3E开发，月产能扩容至30万片。"},
+      metrics:[{label:"单堆栈容量",globalVal:"48",chinaVal:"24",unit:"GB"},{label:"带宽",globalVal:"2.8",chinaVal:"0.8",unit:"TB/s"},{label:"制程节点",globalVal:"1c(12nm级)",chinaVal:"16nm(G4)",unit:""},{label:"堆叠层数",globalVal:"16",chinaVal:"8",unit:"层"}]},
+    // ═══ L6 行业应用 ═══
+    { id:"duel-l6-medical", concept:"AI医疗诊断", layer:"L6",
+      global:{name:"Google Med-PaLM 3",country:"美国",product:"Med-PaLM 3",image:"img_l6_medical_us.jpg",imageCaption:"Google Med-PaLM 3",desc_zh:"谷歌新一代医疗大模型，USMLE准确率达91%，支持多模态医学任务，可处理放射影像、病理切片等。"},
+      china:{name:"数坤科技",product:"AI医学影像诊断平台",city:"北京",image:"img_l6_medical_cn.jpg",imageCaption:"数坤科技",desc_zh:"19张NMPA三类证行业第一，覆盖5000+医院，AI影像诊断在心脑血管、肺结节等核心场景准确率95%以上，商业化落地最为成熟。"},
+      metrics:[{label:"诊断准确率",globalVal:"91(USMLE)",chinaVal:"95+(肺结节/心脑血管等场景)",unit:"%"},{label:"NMPA三类证数",globalVal:"尚未获FDA器械认证(模型层)",chinaVal:"19张",unit:"张"},{label:"覆盖病种数",globalVal:"全科(多模态通用)",chinaVal:"15+病种(心脑肺胸腹等影像)",unit:"个"}]},
+    { id:"duel-l6-auto", concept:"自动驾驶L4+", layer:"L6",
+      global:{name:"Waymo (Alphabet)",country:"美国",product:"Waymo One Robotaxi",image:"img_l6_auto_us.webp",imageCaption:"Alphabet旗下Waymo自动驾驶",desc_zh:"全球自动驾驶标杆，在旧金山/凤凰城/洛杉矶/奥斯汀运营超2500辆无安全员Robotaxi，累计全无人里程超2亿英里、2000万次行程（2026年2月），目标每周100万次出行。"},
+      china:{name:"百度Apollo萝卜快跑",product:"Apollo RT6",city:"北京",image:"img_l6_auto_cn.png",imageCaption:"百度萝卜快跑自动驾驶",desc_zh:"全球运营范围最广的自动驾驶出行平台，累计自动驾驶里程超3.3亿公里，覆盖27城（含迪拜）。2026年5月周订单峰值突破35万，日均最高5万单，已实现单城盈利。"},
+      metrics:[{label:"累计里程",globalVal:"超2亿英里全无人(Waymo)",chinaVal:"超3.3亿公里(萝卜快跑)",unit:""},{label:"运营城市数",globalVal:"4城(奥斯汀/凤凰城/旧金山/洛杉矶)",chinaVal:"27城(含迪拜)",unit:"个"},{label:"周订单峰值",globalVal:"~25万",chinaVal:"35万",unit:"单"}]},
+    { id:"duel-l6-edu", concept:"AI教育", layer:"L6",
+      global:{name:"Khan Academy",country:"美国",product:"Khanmigo AI导师",image:"img_l6_edu_us.png",imageCaption:"Khan Academy",desc_zh:"全球AI教育标杆，Khanmigo AI导师150万用户覆盖130+学区，提供个性化1对1辅导，学习效率提升30%+。非营利模式，面向K12全科覆盖。"},
+      china:{name:"科大讯飞",product:"讯飞AI学习机",city:"合肥",image:"img_l6_edu_cn.png",imageCaption:"科大讯飞学习机",desc_zh:"稳居AI学习机市场前三，6000元+高端价格带近乎垄断。基于星火大模型深度定制，全学科K12覆盖，提分效果提升25-40%，累计用户超1000万。"},
+      metrics:[{label:"用户数",globalVal:"150万(Khanmigo)",chinaVal:"1000万+(讯飞AI学习机累计)",unit:"人"},{label:"学科覆盖数",globalVal:"全科(K12)",chinaVal:"全学科(K12全科覆盖)",unit:"个"},{label:"个性化学习效果",globalVal:"学习效率提升30%+",chinaVal:"提分效果提升25-40%",unit:"%"}]},
+    // ═══ L7 具身智能 ═══
+    { id:"duel-l7-humanoid", concept:"通用人形机器人", layer:"L7",
+      global:{name:"Tesla Optimus Gen 3",country:"美国",product:"Optimus Gen 3",image:"img_l7_humanoid_us.jpg",imageCaption:"Tesla Optimus Gen 3",desc_zh:"特斯拉第三代人形机器人，173cm/57kg，28+自由度，20kg负载。2026年1月已有超1000台在弗里蒙特工厂运行，2026年夏季启动正式生产，目标售价低于2万美元，弗里蒙特工厂规划年产100万台。"},
+      china:{name:"宇树科技Unitree",product:"Unitree G1/H1系列",city:"杭州",image:"img_l7_humanoid_cn.jpg",imageCaption:"宇树科技R1 通用人形机器人",desc_zh:"截至2026年5月单款人形机器人累计下线约11000台创行业纪录，2025年实际交付超5500台，H1跑出10m/s全球最快纪录（2026.4）。G1售价1.6万美元，43自由度。2026年6月科创板IPO过会，拟募资42亿元。"},
+      metrics:[{label:"自由度",globalVal:"28+",chinaVal:"43",unit:"个"},{label:"身高",globalVal:"173",chinaVal:"132(G1)/~180(H1)",unit:"cm"},{label:"负载",globalVal:"20",chinaVal:"约10(G1)",unit:"kg"},{label:"量产规模",globalVal:"千台级(工厂试运行)",chinaVal:"11000台(单款累计)",unit:"台"},{label:"最快奔跑速度",globalVal:"~1.5",chinaVal:"10(H1世界纪录)",unit:"m/s"},{label:"预估售价",globalVal:"<2",chinaVal:"1.6(G1)",unit:"万美元"}]},
+    { id:"duel-l7-quadruped", concept:"四足机器人", layer:"L7",
+      global:{name:"Boston Dynamics Spot",country:"美国",product:"Spot Enterprise",image:"img_l7_quadruped_us.webp",imageCaption:"波士顿动力四足机器人Spot",desc_zh:"全球四足机器人标杆，广泛用于工业巡检、安防等场景，具备卓越的全地形运动能力与模块化扩展性。"},
+      china:{name:"宇树科技Unitree",product:"Unitree B2",city:"杭州",image:"img_l7_quadruped_cn.jpg",imageCaption:"宇树科技B2 仿生四足机器狗",desc_zh:"工业级性能全面领先，6m/s速度、40kg负载、5h续航，多项指标全面超越Spot，售价仅为其1/3，为全球部署量增长最快的工业四足机器人。"},
+      metrics:[{label:"负载",globalVal:"14",chinaVal:"40",unit:"kg"},{label:"最大速度",globalVal:"3.0",chinaVal:"6.0",unit:"m/s"},{label:"续航",globalVal:"~1.5",chinaVal:"5",unit:"h"},{label:"防护等级",globalVal:"IP54",chinaVal:"IP54",unit:""},{label:"售价",globalVal:"约7.5",chinaVal:"约2-3",unit:"万美元"}]},
+    { id:"duel-l7-hand", concept:"AI灵巧手", layer:"L7",
+      global:{name:"Shadow Robot",country:"英国",product:"Shadow Dexterous Hand",image:"img_l7_hand_us.webp",imageCaption:"Shadow Robot灵巧手",desc_zh:"20主动自由度仿人灵巧手标杆，支持STF触觉指尖传感器，具备高精度力反馈和精细操作能力，广泛用于前沿机器人研究。"},
+      china:{name:"因时机器人",product:"RH56BFX系列灵巧手",city:"北京",image:"img_l7_hand_cn.jpg",imageCaption:"因时机器人灵巧手",desc_zh:"2025年灵巧手交付破1万台创全球纪录，2026年登上央视春晚。14自由度+六维力传感器，价格仅为海外同类的1/5，批量部署于工业与服务场景。"},
+      metrics:[{label:"自由度数",globalVal:"20(主动)+4(欠驱动)=24",chinaVal:"14",unit:"个"},{label:"年出货量",globalVal:"小批量研究级",chinaVal:"10000+(2025创全球纪录)",unit:"台"},{label:"力传感器",globalVal:"STF触觉指尖(高精度)",chinaVal:"六维力传感器",unit:""}]},
+    { id:"duel-l7-embodied", concept:"具身智能大模型", layer:"L7",
+      global:{name:"Physical Intelligence",country:"美国",product:"π0.5 VLA流模型",image:"img_l7_embodied_us.png",imageCaption:"Physical Intelligence",desc_zh:"VLA流模型支持开放世界操作，预训练1万+小时机器人数据，覆盖100+类操作任务，桌面操作成功率85-90%，为具身智能领域最前沿模型。"},
+      china:{name:"智元机器人",product:"GO-2 具身基座大模型",city:"上海",image:"img_l7_embodied_cn.webp",imageCaption:"智元机器人GO-2大模型",desc_zh:"首创动作思维链，打通逻辑推理到精准动作执行。50+类操作任务覆盖家庭与工业场景，操作成功率80-85%。2026年万台级人形机器人交付，发布万源具身大模型，国内具身智能商业化领先。"},
+      metrics:[{label:"泛化任务数",globalVal:"100+类操作任务",chinaVal:"50+类操作任务",unit:"类"},{label:"操作成功率",globalVal:"85-90%(桌面操作任务)",chinaVal:"80-85%(工业操作场景)",unit:"%"},{label:"训练数据规模",globalVal:"10000+小时",chinaVal:"数千小时+大规模仿真",unit:""}]}
+  ];
+
+  function openDuel(id) {
+    const d = duelData.find(x => x.id === id);
+    if (!d) return;
+    const ov = document.getElementById('duelOverlay');
+    document.getElementById('duelConceptName').textContent = d.concept;
+    document.getElementById('duelConceptSub').textContent = '全球顶级 vs 中国力量';
+    document.getElementById('duelGlobalTag').textContent = d.global.country || '全球引领';
+    document.getElementById('duelGlobalName').textContent = d.global.name;
+    document.getElementById('duelGlobalLoc').textContent = (d.global.country||'') + (d.global.city ? ' · ' + d.global.city : '');
+    document.getElementById('duelGlobalDesc').textContent = d.global.desc_zh || d.global.desc || '';
+    document.getElementById('duelChinaTag').textContent = '中国力量';
+    document.getElementById('duelChinaName').textContent = d.china.name;
+    document.getElementById('duelChinaLoc').textContent = '中国' + (d.china.city ? ' · ' + d.china.city : '');
+    document.getElementById('duelChinaDesc').textContent = d.china.desc_zh || d.china.desc || '';
+
+    // 图片
+    const gImg = document.getElementById('duelGlobalImg');
+    const cImg = document.getElementById('duelChinaImg');
+    const gCaption = document.getElementById('duelGlobalCaption');
+    const cCaption = document.getElementById('duelChinaCaption');
+    if (d.global.image) {
+      gImg.src = d.global.image; gImg.style.display = '';
+      document.getElementById('duelGlobalPh').style.display = 'none';
+      gCaption.textContent = d.global.imageCaption || '';
+      gCaption.style.display = d.global.imageCaption ? '' : 'none';
+    } else {
+      gImg.style.display = 'none';
+      document.getElementById('duelGlobalPh').style.display = '';
+      gCaption.style.display = 'none';
+    }
+    if (d.china.image) {
+      cImg.src = d.china.image; cImg.style.display = '';
+      document.getElementById('duelChinaPh').style.display = 'none';
+      cCaption.textContent = d.china.imageCaption || '';
+      cCaption.style.display = d.china.imageCaption ? '' : 'none';
+    } else {
+      cImg.style.display = 'none';
+      document.getElementById('duelChinaPh').style.display = '';
+      cCaption.style.display = 'none';
+    }
+
+    // 指标
+    const gMetrics = document.getElementById('duelGlobalMetrics');
+    const cMetrics = document.getElementById('duelChinaMetrics');
+    gMetrics.innerHTML = ''; cMetrics.innerHTML = '';
+    (d.metrics || []).forEach(m => {
+      const unitSpan = m.unit ? `<span class="duel-metric-unit">${m.unit}</span>` : '';
+      gMetrics.innerHTML += `<div class="duel-metric-row"><span class="duel-metric-label">${m.label}</span><span class="duel-metric-val">${m.globalVal}${unitSpan}</span></div>`;
+      cMetrics.innerHTML += `<div class="duel-metric-row"><span class="duel-metric-label">${m.label}</span><span class="duel-metric-val">${m.chinaVal}${unitSpan}</span></div>`;
+    });
+
+    ov.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    ov.querySelector('.duel-modal').scrollTop = 0;
+  }
+
+  function closeDuel() {
+    document.getElementById('duelOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+</script>
+
+<!-- ═══════════ 对决模态窗 ═══════════ -->
+<div class="duel-overlay" id="duelOverlay">
+  <div class="duel-modal">
+    <button class="duel-close" onclick="closeDuel()" aria-label="关闭">✕</button>
+    <div class="duel-header">
+      <div class="duel-concept-name" id="duelConceptName"></div>
+      <div class="duel-concept-sub" id="duelConceptSub"></div>
+    </div>
+    <div class="duel-vs-bar">
+      <div class="duel-vs-line"></div>
+      <div class="duel-vs-badge">VS</div>
+      <div class="duel-vs-line"></div>
+    </div>
+    <div class="duel-panels">
+      <div class="duel-panel global">
+        <span class="duel-panel-tag" id="duelGlobalTag">全球引领</span>
+        <div class="duel-img-wrap">
+          <img id="duelGlobalImg" src="" alt="" style="display:none" loading="lazy">
+          <div class="duel-img-placeholder" id="duelGlobalPh">🌍</div>
+          <div class="duel-img-glow"></div>
+          <div class="duel-img-caption" id="duelGlobalCaption"></div>
+        </div>
+        <div class="duel-company-name" id="duelGlobalName"></div>
+        <div class="duel-company-loc" id="duelGlobalLoc"></div>
+        <div class="duel-company-desc" id="duelGlobalDesc"></div>
+        <div class="duel-metrics-title">核心指标</div>
+        <div id="duelGlobalMetrics"></div>
+      </div>
+      <div class="duel-panel china">
+        <span class="duel-panel-tag" id="duelChinaTag">中国力量</span>
+        <div class="duel-img-wrap">
+          <img id="duelChinaImg" src="" alt="" style="display:none" loading="lazy">
+          <div class="duel-img-placeholder" id="duelChinaPh">🇨🇳</div>
+          <div class="duel-img-glow"></div>
+          <div class="duel-img-caption" id="duelChinaCaption"></div>
+        </div>
+        <div class="duel-company-name" id="duelChinaName"></div>
+        <div class="duel-company-loc" id="duelChinaLoc"></div>
+        <div class="duel-company-desc" id="duelChinaDesc"></div>
+        <div class="duel-metrics-title">核心指标</div>
+        <div id="duelChinaMetrics"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('duelOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeDuel();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDuel();
+  });
+</script>
+
+</body>
+</html>
